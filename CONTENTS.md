@@ -1,6 +1,6 @@
 # 阅读顺序与文件用途
 
-本目录共 224 个文件。首次开发从 [README](README.md) 开始，按[启动协议](delivery/grok-start.md)确认当前任务，再查对应模块、专篇、界面与验收。下表是查阅顺序，开发顺序以工单 after 为准。查看设计可直接打开[离线图册](ui/browse.html)或[编辑演练](ui/rehearse.html)。
+本目录共 225 个文件。首次开发从 [README](README.md) 开始，按[启动协议](delivery/grok-start.md)确认当前任务，再查对应模块、专篇、界面与验收。下表是查阅顺序，开发顺序以工单 after 为准。查看设计可直接打开[离线图册](ui/browse.html)或[编辑演练](ui/rehearse.html)。
 
 ## 从目标到工单
 
@@ -288,13 +288,14 @@
 |215|[audit/role-audit.csv](audit/role-audit.csv)|21 个手册场景的岗位推演、拒绝条件、处置与证据|
 |216|[audit/scenarios.py](audit/scenarios.py)|操作、换板、定位、路径、派工、回执和台账反例|
 |217|[audit/v9-issue-register.md](audit/v9-issue-register.md)|两轮去重、风险分级和复核方式|
-|218|[design/capability-snapshot.md](design/capability-snapshot.md)|逐头实读图幅、光路、投影、换机与重验边界|
-|219|[performance/adaptive-profiles.md](performance/adaptive-profiles.md)|按相机实际布局重算带宽、内存和时间范围|
-|220|[performance/camera-cases.json](performance/camera-cases.json)|单头、奇宽打包、混合头及大尺寸多帧算例|
-|221|[performance/capacity.py](performance/capacity.py)|实际布局的纯算术预算示例与反例自测|
-|222|[vision/fixtures/mark-point-pair.json](vision/fixtures/mark-point-pair.json)|两点刚体的规范样本、边界变体和拒绝条件|
-|223|[vision/operator-probes.md](vision/operator-probes.md)|目标原生算子试验和投产前的禁止条件|
-|224|[vision/route-verdicts.csv](vision/route-verdicts.csv)|26 条检测路线和 78 组可复算的证据与预期|
+|218|[delivery/ai-handoff.md](delivery/ai-handoff.md)|新 AI 接手、完整审核方向和 Markdown 书面交付要求|
+|219|[design/capability-snapshot.md](design/capability-snapshot.md)|逐头实读图幅、光路、投影、换机与重验边界|
+|220|[performance/adaptive-profiles.md](performance/adaptive-profiles.md)|按相机实际布局重算带宽、内存和时间范围|
+|221|[performance/camera-cases.json](performance/camera-cases.json)|单头、奇宽打包、混合头及大尺寸多帧算例|
+|222|[performance/capacity.py](performance/capacity.py)|实际布局的纯算术预算示例与反例自测|
+|223|[vision/fixtures/mark-point-pair.json](vision/fixtures/mark-point-pair.json)|两点刚体的规范样本、边界变体和拒绝条件|
+|224|[vision/operator-probes.md](vision/operator-probes.md)|目标原生算子试验和投产前的禁止条件|
+|225|[vision/route-verdicts.csv](vision/route-verdicts.csv)|26 条检测路线和 78 组可复算的证据与预期|
 
 ## 文件树
 
@@ -329,6 +330,7 @@ PCBA-AOI-Engineering-Guide-V9/
 │   └── v9-review.md
 ├── delivery/
 │   ├── acceptance.md
+│   ├── ai-handoff.md
 │   ├── audit.md
 │   ├── authority-registry.csv
 │   ├── change-proposal.md
