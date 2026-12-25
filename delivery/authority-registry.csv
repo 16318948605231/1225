@@ -1,0 +1,30 @@
+functionId,domain,canonicalOwner,canonicalEntry,contractOwner,forbiddenAlternatives,algorithmGuide,testPackage
+F-I01,infra,I01,IActionGuard.Check(ActionRequest) → Permit,I01,UI自判权限、各模块自建RBAC、借UI020分配Guest或设备控制权,../design/contracts.md,tests/Infra.Access
+F-I02,infra,I02,"IObjectStore.PutAsync(Stream, ObjectMeta) → ObjectRef",I02,业务模块直接写证据目录或重复CAS,../design/storage.md,tests/Infra.Objects
+F-I03,infra,I03,IJournal.CommitAsync(WriteSet) → Receipt,I03,模块直接写站库或自建Outbox,../design/storage.md,tests/Infra.Journal
+F-I04,infra,I04,IBudgetQueue.ReserveAsync(BudgetRequest) → Reservation,I04,各算法自行限流或无界Task.Run,../operations/line.md,tests/Infra.Scheduling
+F-I05,infra,I05,"IPackageGate.VerifyAsync(PackageRef, HostCaps) → VerifiedManifest",I05,直接加载DLL模型配置或绕过签名,../design/architecture.md,tests/Infra.Packages
+F-I06,infra,I06,ISupport.ExportAsync(DiagnosticScope) → SupportPack,I06,各工作区私自打包诊断日志或绕过权限导出原图,../operations/service.md,tests/Infra.Operations
+F-V01,vision,V01,IFrameSource.CaptureAsync(CapturePlan) → FrameSet,V01,从文件名排序帧、跨模块拥有缓冲、由UI重算采样质量,../vision/geometry.md,tests/Vision.Frames
+F-V02,vision,V02,IGeometry.SolveAsync(GeometryRequest) → TransformSet,V02,在V04重复标定、P03直接算坐标、P06或UI另判标定迁移,../vision/geometry.md,tests/Vision.Geometry
+F-V03,vision,V03,IOperatorSession.ExecuteAsync(OpRequest) → OpResult,V03,V03 以外直接引用 HALCON 或增加第二视觉后端,../vision/runtime.md,tests/Vision.Halcon
+F-V04,vision,V04,"IFeatures2D.MeasureAsync(FeaturePlan2D, FrameSet) → FeatureSet",V04,每个缺陷模块另写模板/边缘/读码引擎,../vision/two-d.md,tests/Vision.Features2D
+F-V05,vision,V05,"ISurface.MeasureAsync(SurfacePlan, FrameSet) → SurfaceResult",V05,未经V05直接从灰度或点云输出mm,../vision/three-d.md,tests/Vision.Metrology3D
+F-V06,vision,V06,IDataset.FreezeAsync(SplitRequest) → DatasetRevision,V06,训练脚本自建数据集或随机切分,../ai/lifecycle.md,tests/Vision.Datasets
+F-V07,vision,V07,"IInference.PredictAsync(ModelRevision, InputBatch) → Predictions",V07,生产内在线训练或模型分数直接放行,../ai/lifecycle.md,tests/Vision.Models
+F-V08,vision,V08,"IReviewQueue.ClaimAsync(ItemKey, ExpectedVersion) → Lease",V08,每个复判客户端自建租约/离线合并,../operations/review.md,tests/Vision.Review
+F-V09,vision,V09,"IViewportSession.Select(SelectionKey, ViewTransform) → SceneRevision",V09,业务模块直接创建WPF图像控件或传句柄,../ui/01-system.md,tests/Vision.Viewport.Wpf
+F-V10,vision,V10,IDeviceSession.SendAsync(DeviceCommand) → CommandReceipt,V10,UI直调SDK或重复动作重试,../operations/line.md,tests/Vision.Devices
+F-H01,hardware,H01,IFrameSource.CaptureAsync(CapturePlan) → FrameSet,V01,把模拟器或UI采集当生产适配、双通道重复触发同一槽,../vision/geometry.md,tests/Hardware.Imaging
+F-H02,hardware,H02,IDeviceSession.SendAsync(DeviceCommand) → CommandReceipt,V10,业务层自解析运动卡点位或安全回路由软件替代,../operations/line.md,tests/Hardware.Transport
+F-P01,pcba,P01,IDesignImport.NormalizeAsync(SourceBundle) → ProductRevision,P01,每个工作区重复解析Gerber/ODB++/BOM,../engineering/import.md,tests/Pcba.Design
+F-P02,pcba,P02,"ILibrary.Resolve(PartQuery, LibraryRevision) → MatchSet",P02,按位号或UI局部另建封装/策略库,../engineering/authoring.md,tests/Pcba.Library
+F-P03,pcba,P03,IPlanCompiler.BuildAsync(DraftInput) → CompiledPlan,P03,手工页面直接生成检测窗口或自建编译器,../engineering/authoring.md,tests/Pcba.Authoring
+F-P04,pcba,P04,"IRelease.ValidateAsync(RecipeCandidate, TestPack) → ValidationReport",P04,签发即激活、绕过回放、维护站点当前指针,../engineering/release.md,tests/Pcba.Release
+F-P05,pcba,P05,IInspector.RunAsync(InspectionInput) → InspectionReport,P05,2D/3D/AI各自输出板级结论或写路由,../vision/decision.md,tests/Pcba.Inspection
+F-P06,pcba,P06,"ILine.AcceptAsync(Arrival, OrderBinding) → RunTicket",P06,UI或MES直控实物、代判标定、用生产通行账记维护或资格试验,../operations/line.md,tests/Pcba.Station
+F-P07,pcba,P07,IDisposition.SubmitAsync(ReviewBatch) → ReviewEvent,P07,复判客户端直接改Finding或物理动作,../operations/review.md,tests/Pcba.Disposition
+F-P08,pcba,P08,"IQuality.QueryAsync(QualityFilter, Watermark) → QualitySlice",P08,报表直接扫生产表或混合分母,../operations/quality.md,tests/Pcba.Quality
+F-P09,pcba,P09,IExchange.DeliverAsync(OutboundFact) → DeliveryReceipt,P09,各业务模块直接调用MES/CFX/Hermes,../operations/line.md,tests/Pcba.Exchange
+F-U01,ui,U01,IWorkspace.OpenAsync(NavigationTarget) → WorkspaceSession,U01,工作区自建服务/数据库/设备状态机、把受理显示成已停机,../ui/02-workspaces.md,tests/Desktop.Workbench
+CROSS-GATE,governance,Lead,delivery/tasks.csv#id,Lead,以门禁名义新增业务实现或越过任务写根,../delivery/acceptance.md,按工单 writeRoot

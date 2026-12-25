@@ -1,0 +1,32 @@
+profileId,parameterId,unit,physicalMeaning,initialCandidate,recommendedRangeOrDerivation,autoRecommendation,engineerConfirmation,invalidOrOutOfDomain,valueType,legalDomain,source,changePolicy,sourceSection
+Capture,FrameProfileRef,1,同一意图的采集需求,按工位导入光学配方,逐FOV检查面、头、视角、光路和同步,合并获准共享的相同物理需求,确认器件与各槽的绑定,引用不明阻断编译,ref,非空，禁跨面复用,P03 采集规划,版本锁定,R1
+Capture,Exposure,µs,曝光窗长度,按样图与驱动能力,用运动模糊、亮度、热和读出时限取交集,按步长量化并显示差异,确认量化值和调光窗口,超限或首帧不稳拒用,real,正数，满足设备分辨率及组合限制,H01 能力,工程推导,R1
+Capture,Gain,设备原单位,传感器增益,从最低可用值试验,按噪声底与曝光联合扫描,按灰度分布建议,确认增益单位与噪声,量纲未知或超限拒用,real,设备列明区间和步长,H01 能力,离线试验,R1
+Capture,LightVector,通道原单位,各物理通道启用、强度与时序,取已验证单路配置,联合测试峰值电流、占空比、曝光与串扰,排序去重并计算热负荷,确认同时点亮与实物响应,超限、串光未验拒用相应组合,vector,每路唯一，联合能力通过,H01 光源能力,工程推导,R1
+Capture,BindingRef,1,检测头与姿态的光机映射,由站点绑定,每个必检面只用自己的标定与运动机构,从兼容矩阵唯一解析,确认相机、光路与方向,缺必需面或多义阻断生产,ref,本板有效绑定,P06 绑定与H01实读,版本锁定,R1
+Preprocess,SourceRefs,1,步骤输入槽和通道,取原图,一个或多个同网格的已登记通道,按像素格式拆分,确认RGB或多光路意义,跨板、未配准、错通道拒用,list,非空有序且类型匹配,V01 原图,版本锁定,R2
+Preprocess,StepList,1,有序步骤及依赖,空，恒等输出,只选签发的操作集及版本,推荐共享前缀,确认实际步骤和开销,环、悬空、数值域冲突阻断,list,无环、单位明确,V03 处理能力,版本锁定,R2
+Preprocess,Weights,1,通道混合线性系数,平均时均分,按良品和缺陷分离度评估并冻结值域,按目标对比度建议,确认符号和归一化规则,非有限或长度不合拒用,vector,平均非负且和为1，差分另定,V03 配方,离线试验,R2
+Preprocess,DivisorFloor,输入单位,除法最小分母绝对值,噪声估计的5倍与分辨底限取大,试噪声的3至8倍,平场统计,确认无效区影响,不大于门限的像素无效,real,大于0,V03 配方,工程推导,R2
+Preprocess,MedianRadius,px,去孤点半径,关闭,比较关闭、1、2,按最小真缺陷和噪点估计,确认不抹除最小缺陷,邻域越界无效,integer,启用时1至4095，计算设备按所选后端能力取交集,V03 配方,离线试验,R2
+Mark,PairRef,mm,有序点对与独立模板,选择P1和P2,按最大测距及角误差分配最短基线,优先稳定且间距大的两点,确认面别、顺序与锚点,同点或跨面阻断,ref,相异点、独立小窗和模板,P02 定位,版本锁定,M1
+Mark,BackupPairRef,1,绑定一次候补,关闭,需要时只允许一组已验备用点,按最坏时长提示,确认仅缺失与低分可触发,混对、递归或冲突不得替换,ref,可空，启用时必须完整,P02 定位,版本锁定,M1
+Mark,SearchMode,1,独立搜索图像方式,Crop,比较原图限定域与物理裁剪,按端到端耗时与内存排序,确认有效区与边界,越界或大模板拒用,enum,Domain 或 Crop,V04 定位,版本锁定,M1
+Mark,ScaleDivisor,1,按宽高分别缩小的分母,1,比较1、2、4,按最窄特征与误差预算筛选,确认缩放及模板重建,Domain只能为1，映射未验拒用,integer,1、2、4,V04 定位,离线试验,M1
+Mark,RefineOriginal,1,候选回原图局部精定位,开启,关闭仅限误差已验场景,按远端误差提示,确认原图最小可见弧,要求精定位而失败不得沿用粗值,bool,true 或 false,P02 定位,版本锁定,M1
+Mark,MinScore,1,点模板所需分数,0.65,形状试0.45至0.85，NCC按实测,按错锁和拒读率估计,确认正负样本,低于门可按策略候补,real,本策略取0至1,V04 定位,离线试验,M1
+Mark,PairDistanceTolerance,mm,标称与实测间距容差,按误差预算,以两点定位和板尺寸变化核定,推算传播误差,QA确认可接受偏差,超限不得缩放或进入备用,real,非负，低于错误点对分离量,V02 标定,QA锁定,M1
+Projection,CameraSetupRef,1,每方向相机与投影器联合标定,独立采标定板,同一基准、多姿态、多高度,比较留出点的空间误差,确认内外参、方向和单位,失效或尺寸不合阻断,ref,索引0相机及1投影器,V02 与V05,版本锁定,S1
+Projection,Directions,1,当前头内的投影方向,试验四个，按硬件配置,逐方向增量覆盖与节拍评估,按有效域和冲突率建议,确认姿态和串扰,规定方向缺帧不准少算,list,已标定非空有序集合,H01 与V05,版本锁定,S1
+Projection,pattern_type,1,编码方式,gray_code_and_phase_shift,与gray_code对照,按覆盖和台阶偏差建议,确认能原样播放,改动须重生成和重拍,enum,S1首版固定gray_code_and_phase_shift,V05 结构光,版本锁定,S1
+Projection,pattern_orientation,1,投影条纹方向,vertical,校准或对比可用both,评估射线交会条件,确认各方向几何可辨,仅horizontal拒绝重建,enum,vertical 或 both,V05 结构光,版本锁定,S1
+Projection,min_stripe_width,投影px,最细条纹宽度,32,试8、16、32、64，受分辨率约束,比较边缘和孔洞,确认分辨能力,违反图幅约束拒用,integer,至少4的2次幂，满足图幅限制,V05 结构光,离线试验,S1
+Projection,normalization,1,亮暗归一化方式,global,比较inverted_pattern,估算额外帧与耗时,确认暗面增益,改动须重生成和重拍,enum,global 或 inverted_pattern,V05 结构光,离线试验,S1
+Projection,min_gray_difference,DN,亮暗差下限,8位试30,8位扫10至60，其他按实测噪声和位深,噪声及对比度分布,确认有效域与错码率,低差值点无效,integer,非负，发布值需高于噪声底,V05 结构光,离线试验,S1
+Projection,MinValidDirections,count,每个量测点最少可靠方向数,资格试验比较1和2,按对象和遮挡分层验证,统计有效率和偏差,QA确认单向可测区,有效方向不足则点无效,integer,1至已绑定方向数,V05 量测资格,QA锁定,S1
+Projection,AgreementGate,mm,同一测点各方向高度差上限,取校准和重复性预算,用多方向差值分布及量测预算核定,按材料和区域标出冲突,QA确认冲突上限,超差点无效，保存全部方向,real,非负，不能大于工艺分配预算,V05 量测资格,QA锁定,S1
+Capture,PathMode,1,按面生成视野访问次序,Raster,在相同覆盖与安全条件下比较换行、换光及运动尾延时,列成本差异，不自动换策略,核首视野、行方向与点序,无可行路线阻断编译,enum,Raster|Serpentine|Optimized|Manual,P03 规划器,版本锁定,R1
+Capture,MotionMode,1,相机触发时的运动条件,StopAndGo,默认走停，飞拍需位置锁存、闪光和精度资格,不自动升级,核触发误差和运动包络,无飞拍资格拒绝,enum,StopAndGo|Fly,P03 计划及H02能力,版本锁定,R1
+Capture,ManualWaypoints,mm,用户指定的有序FOV及点位,空,按Panel坐标示教，每个计划访问键恰一次,只吸附已确认视野中心,核点序、覆盖及轴行程,漏、重、越界或前置倒序阻断,list,仅Manual必填，有限点列,P03 视野集合,工程推导,R1
+Capture,PathPlannerRevision,1,路径规划器制品修订,随冻结的编译器,与路径成本模型共同锁版,不可手改,核版本与绑定范围,缺失或过期重编译,ref,精确RevisionRef,P03 编译器,版本锁定,R1
+Capture,PathCostSummary,ms,估计路径耗时分解,编译生成,比较最晚完成路径与共享等待，保留估计依据,不可手改,复核瓶颈及未测段,未核预算不用于生产,record,含范围、档案引用和估计状态,P03 计划与P06绑定报告,版本锁定,R1

@@ -1,0 +1,6 @@
+request,mode,profile,head,plannedFrames,receivedFrames,move,settled,exposed,received,verdict,status,quality,width,height,scope,capDigest,planDigest,motion,thermal
+a1,A,sim01,Top,1,1,0,85,95,130,230,Complete,Pass,4000,3000,FOV-2D,example-cap-sim01,plan-sim01,StopAndGo,warm
+a2,A,sim01,Top,1,1,200,285,295,330,450,Complete,Pass,4000,3000,FOV-2D,example-cap-sim01,plan-sim01,StopAndGo,warm
+b1,B,sim02,Top,2,2,500,585,650,685,750,Complete,Pass,4000,3000,FOV-Multi,example-cap-sim02,plan-sim02,StopAndGo,warm
+c1,C,sim03,Bottom,12,11,800,885,1250,,,Timeout,Unknown,4000,3000,FOV-3D,example-cap-sim03,plan-sim03,StopAndGo,warm
+c2,C,sim03,Bottom,12,12,1500,1585,1950,1985,2210,Complete,Fail,4000,3000,FOV-3D,example-cap-sim03,plan-sim03,StopAndGo,warm

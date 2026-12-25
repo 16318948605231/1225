@@ -1,0 +1,91 @@
+commandKey,label,group,contexts,action,preconditions,invalidatedBy,shortcut,equivalent,kind,owner,onReject,risk
+Program.Inspection.Add,添加检测项…,检查项,ProgramPart ProgramTree CheckRow,只定位当前 CheckId 或在 UI163 的同页抽屉预览一个唯一路线草稿；不离开当前图、面别或对象，不自动确认,草稿可编辑、唯一对象和面别、可读策略且源数据代次明确,对象、面、策略或基线改变,Insert,对象标题栏·添加检测项,Read,P03,重复只聚焦原 CheckId；策略、权限或源帧不全显示阻断原因，不新建空结果,只读候选，不新建第二条路线
+Program.Inspection.Edit,编辑检测项…,检查项,CheckRow,展开当前项 UI060，按最近合法焦点进入 UI062,单一检查有草稿编辑权,选区或授权变化,F2,右栏·编辑检测项,Local,U01,只读时提供查看参数或新建草稿,不改已发布程序
+Program.Inspection.Copy,复制检测项…,检查项,CheckRow,在 UI059 预览方法、参数、ROI 和例外差异，已有项只比较,有唯一源检查和可编辑草稿,目标、源、继承或库版变化,-,右栏·复制检测项,Read,P03,显示不兼容、锁定、已有与未配对项,不复制独有码值和审批
+Program.Inspection.Rebind,重绑依赖…,检查项,CheckRow,打开 UI061 选择同一物理目标兼容的证据或父定位,存在引用边且有编辑权,输入类型、坐标或目标变化,-,依赖图·重绑,Read,P03,成环、跨面或输出类型不符逐条拒绝,不复制现有判定
+Program.Inspection.Batch,批量编辑参数…,检查项,CheckMany,UI059 以共同字段和原值差异开始多选编辑,同面同方法且选中至少两项,清单、继承或类型变化,-,选择栏·批量编辑参数,Read,P03,无共同可改字段则列原因,混合值不当作零或空值
+Program.Inspection.Limits,查看临界样本…,检查项,CheckRow ParameterRow,打开 UI069 同一方法和量纲的阈值附近样本,存在获准历史证据和已解析参数,单位、阈值、对象或水位改变,-,试算栏·临界样本,Read,P04,无参照时显示缺少同条件样本,不读取盲测真值或提交新阈值
+View.Focus,聚焦所选,视图,Browse ProgramRoi ProgramBlank ProgramPart ProgramMany ReviewImage HistoryImage ProductionImage CompareImage HeightImage,将已选边界完整放入视口并保留方位,有可见且有界的选区,选择或几何版变化,F,视口工具栏·聚焦所选,Local,V09,提示先选对象或清除过滤,不能跳向同位号的其他子板
+View.Fit,适应窗口,视图,Browse ProgramRoi ProgramBlank ProgramPart ProgramMany ReviewImage HistoryImage ProductionImage CompareImage HeightImage,按当前源完整范围等比居中,源尺寸有效,换源或视口卸载,Home,视口工具栏·适应窗口,Local,V09,保留原视变换并提示无可见范围,不改变几何与量测
+View.Source,显示原图,视图,Browse ProgramRoi ProgramBlank ProgramPart ProgramMany ReviewImage HistoryImage ProductionImage CompareImage HeightImage,切回当前槽未经增强的原始帧并显示来源,有授权的原始帧引用,帧槽或证据版本变化,-,图像栏·原图,Read,U01,标出缺帧或无权并保留当前图层标签,不能用缩略图冒充原图
+View.Overlay,切换叠加,视图,Browse ProgramRoi ProgramBlank ProgramPart ProgramMany ReviewImage HistoryImage ProductionImage CompareImage HeightImage,隐藏或恢复可见叠加组并保留各层偏好,叠加与源在同一坐标域,映射失效或源版变化,O,图层栏·叠加,Local,V09,提示无有效叠加,隐藏不免检且不遮蔽固定风险提示
+View.NativeScale,原始比例,视图,Browse ProgramBlank HistoryImage ProductionImage CompareImage,按每源像素对应一个物理屏幕像素显示,原始像素尺寸与屏幕比例可得,切换屏幕或金字塔源,1,视口工具栏·原始比例,Local,V09,等待原始瓦片并标出预览倍率,不可将缩放倍率当物理比例
+View.Channel,选择通道…,观察,Browse ProgramBlank,列出当前证据的可见通道并打开指定只读图层,有获准的通道清单,换帧组或通道撤权,-,图像栏·通道,Read,U01,列出未采集通道和缺口,不切换检测输入或设备光源
+View.Pixel,查看像素读数,观察,Browse ProgramBlank,固定当前点并呈现原始行列、通道值和有效性,原始数据已载入且逆映射有效,点超界或切换源,-,检查器·像素读数,Local,V09,显示无效原因和可用的坐标,不读伪彩和插值预览值
+View.LayerList,管理可见图层…,观察,Browse ProgramBlank,逐层控制显示和透明度并标出只读层,当前场景有图层,源或图层版本变化,-,图层栏·图层列表,Local,V09,保留有效图层并显示失效项,透明度不修改原始像素
+Program.Roi.EditGeometry,编辑几何…,检测窗口,ProgramRoi WindowRow,建立带编辑代次的未提交几何预览；确认几何才入草稿并使旧试算过期,可编辑草稿且唯一窗口未锁定,父定位失效或几何版变化,-,属性栏·编辑几何,Local,V09,锁或逆映射失效时保留原草稿；没有可预览字段时不得显示旧 OK,仅产生编辑意图，不能写回正式层
+Program.Roi.CopyToPeers,复制到同型对象…,检测窗口,ProgramRoi,按同型约束列候选并预览方向、继承、覆盖和失效项,草稿可编辑且来源明确并有兼容目标,来源、库或目标集合改变,-,编程工具栏·复制到同型对象,Read,P03,说明无可用同型对象或列出不兼容项,不复制专属码和已签例外，预览不落账
+Program.Parameters.Source,查看参数来源,检测窗口,ProgramRoi ParameterRow ProgramPart CheckRow,展开当前有效值、单位、上下界、继承路径与例外锁,已知目标和参数层级,对象、草稿或参数规范版本改变,-,参数栏·来源,Read,P03,显示未解析层和来源缺口,不以建议值代替实际值
+Program.Replay.Local,局部试跑,验证,ProgramRoi ProgramPart ProgramMany ParameterRow ProgramTree CheckRow CheckMany,用已编译快照和明确的目标集合建立一次独立 Replay，返回运行键。按每个 CheckId、源帧摘要、算法参数版和编辑代次关联；与自动预览分开,有回放权限、明确目标、已编译快照和所需原帧,编辑未确认、基线过期或有同任务待核,Ctrl+F5,验证栏·局部试跑,Write,P04,显示实际缺帧、不可观察、冲突或计算失败；不复用前次结果,只跑固定输入和上游，不实时采集、不签发
+Program.Impact.Show,查看影响范围,验证,ProgramRoi ProgramPart ProgramMany ParameterRow ProgramTree CheckRow CheckMany WindowRow,列出受影响的父子窗口、模板、编译和验证失效项,有草稿基线及可解析依赖,依赖、目标或草稿版本变化,-,底部影响栏·查看范围,Read,P03,显示未知依赖并阻止按零影响继续,不能因当前过滤遗漏下游
+Program.Part.Relations,查看检测依赖,对象,ProgramPart ProgramTree CheckRow,展开定位、测量、证据与最终意图并定位冲突,目标属于当前草稿,计划或父对象改变,-,检测项栏·依赖图,Read,P03,指出悬空引用或环,查看依赖不自动重排执行顺序
+Program.Part.AddWindow,新增检测窗口…,对象,ProgramPart ProgramTree CheckRow,从 UI163 给已有检测项增加一个取证窗口，先选择所属项和窗口用途,可编辑草稿且目标已有可加窗的检测项,父定位、目标或意图权限失效,-,编程工具栏·新增窗口,Read,P03,尚无检测项时引导先添加检测项,禁止因新增窗口重复注册判定
+Program.Part.Library,查看绑定库版本,对象,ProgramPart ProgramTree,定位到此实例引用的封装料号库和版本并预览继承关系,有单一元件及可读库引用,对象键或库引用修订变化,-,属性栏·绑定库,Read,P02,缺失时列出原摘要及未解析关系,不自动切换到最新版或覆盖实例例外
+Program.Select.PartNumber,选择同料号元件…,选择,ProgramPart ProgramTree,限定同一产品变体及当前面，在已载入完整索引中按规范物料键预览并确认替换选区,已解析唯一物料键且有完整范围,变体、范围、过滤或索引版本变化,-,选择栏·同料号,Local,U01,保留原选择并说明物料缺失或索引未就绪,同料号不表示同封装例外或可批量修改
+Program.Select.RefDes,选择各子板同位号…,选择,ProgramPart ProgramTree,按同一子板设计修订和面别枚举各拼板实例的同位号并逐项显示位置,单选元件且子板映射明确,子板、面别、变体或选择来源变化,-,选择栏·同位号,Local,U01,突出未解析子板并保持原选择,不可只用位号文本匹配不同设计或自动改写其他子板
+Program.Scene.Locate,查找附近对象…,选择,ProgramBlank,按当前有效映射列出附近可见对象供手动选择,点在可检域且无直接命中,映射或图层改变,-,对象树·附近对象,Local,U01,提示使用对象树搜索,禁止自动选最近对象后写入
+Program.Batch.Diff,比较选中对象,批量,ProgramMany TreeMany CheckMany,对照对象键、封装、有效值、例外和锁定项,同一草稿显式多选,目标集合或程序版变化,-,选择栏·比较对象,Read,P03,标出不可比较字段,不以首行值回填其他对象
+Program.Batch.Preview,预览批量修改…,批量,ProgramMany TreeMany,按显式对象键和主动编辑的字段生成差异、排除与失效清单,同一基线且有可编辑交集,选区、锁、参数约束或基线变化,-,选择栏·批量修改,Read,P03,列出冲突和拒绝对象并停止应用,不能将可见页扩大为全库
+Geometry.Step,设置微调步长…,几何预览,GeometryEdit,显示坐标域、单位和当前步长，调整后仅影响下一次微调,有活动手柄及合法单位,更换坐标域、单位或编辑器,-,几何栏·步长,Local,V09,拒绝非正数或非有限值,不可暗中换算像素与毫米
+Geometry.Anchor,选择旋转锚点…,几何预览,GeometryEdit,显示候选锚点及当前局部轴，预览旋转中心,支持旋转且局部坐标有效,父变换或活动目标改变,-,几何栏·锚点,Local,V09,保留旧锚点并提示缺失参照,不改变板面或校准变换
+Geometry.AcceptIntent,确认几何意图,几何预览,GeometryEdit,校验几何后将当前预览交给草稿差异面板,有效且已结束拖动,坐标失效、几何非法或旧版本,Enter,几何栏·确认预览,Local,V09,标出自交、越界或退化位置，继续编辑,确认预览不等于保存
+Geometry.Cancel,退出几何编辑,几何预览,GeometryEdit,恢复进入预览时的选区、几何与焦点,存在未提交的预览,预览已关闭或已发送申请,Esc,几何栏·取消,Local,V09,已发送时转查原命令,不可撤销已提交事务
+View.HitList,选择命中对象…,重叠对象,Overlaps,列出可见候选的层、名称、轮廓与稳定定位信息，确认后只改变选择,同一点至少两个不同候选,候选、场景或坐标变化,-,对象检查器·命中列表,Local,V09,取消时保留原选择并请求重新定位,不以图层顺序替用户作业务选择
+View.HitNext,循环高亮,重叠对象,Overlaps,依次临时高亮同一命中集的候选并朗读序号,命中列表有效,指针锚点或候选摘要改变,-,对象检查器·下一个命中,Local,V09,重新命中并保留已确认选择,高亮不更改选择或操作对象
+Compare.Align,按对象对齐,图层对照,CompareImage ComparePane,以同源对象及已验变换同步两侧焦点,仅离线回放且两侧来源已配对及变换有效,离开回放或源、标定、配对键改变,-,对照栏·按对象对齐,Local,V09,保留独立视图并显示无法对齐,禁止直接复制异相机像素坐标
+Compare.Delta,查看判定差异,图层对照,CompareImage ComparePane,比对同源运行的基准和候选结果、参数和失效证据,仅离线回放且两侧运行可追溯并获准查看,离开回放或回放运行及过滤基线改变,-,对照栏·差异明细,Read,P04,指出缺失侧和不可比字段,维护试采无此命令，单窗对照不代表全量验收
+Link.Target,定位到另一视图,联动,LinkPane ComparePane HeightLink,把当前对象或有效落点一次性投影到目标视图,绑定关系明确且变换可逆,任一视图换源或映射过期,-,联动栏·定位另一侧,Local,V09,只标出不可配准的视图,不按同位置猜测另一对象
+Link.Follow,跟随当前视图,联动,LinkPane ComparePane HeightLink,按同一选择键和来源视口同步焦点及可换算视野,已配对且目标视口可用,跟随侧人工解除或源代次变化,-,联动栏·跟随,Local,V09,中止同步并提示视图未联动,回显不能再触发反向同步
+Link.Detach,解除联动,联动,LinkPane ComparePane HeightLink,只解除当前配对跟随并固定两侧当前画面,当前存在有效配对,已解除或换工作区,-,联动栏·解除,Local,V09,提示当前无联动,不丢弃原始配对关系
+Height.Channel,高度与质量图…,三维观察,HeightImage,切换原始 Z、局部高度、强度、置信或有效掩膜并显示图例,对应数据存在且有查看权,运行、源或基准版本变化,-,高度栏·通道,Read,U01,缺少通道时写明未采集或无有效基准,显示切换不替换测量输入
+Height.Range,设置显示色带…,三维观察,HeightImage,显示当前单位、固定上下限和夹色比例，预览后更新色带,有合法量值且上下限有序,换量纲或图层,-,图例·范围,Local,V09,保留原范围并标出越界字段,颜色不能改变有效掩膜或限值
+Height.Section,绘制剖面…,三维观察,HeightImage,从有效位置指定 A、B 并按原始数据生成带缺口的查看剖面,原始高度、图像映射和单位可用,端点无效、跨域或源变化,-,高度栏·剖面,Local,V09,显示缺失区和原因，曲线断开,不从抽稀点云计量或写回正式值
+Height.Sample,查看原始采样点,三维观察,HeightImage,显示源索引、原始高度、相对高度、有效性与基准,已载入可回溯的源索引,源切换、射线无可靠交点或索引丢失,-,高度栏·点读数,Local,V09,仅显示可追溯值与无效因由,无效值不得补零
+Height.Exaggeration,调整 Z 显示倍率…,三维观察,HeightImage,展示当前倍率并允许恢复为一倍,当前为三维视图,网格卸载或视图改变,-,三维栏·Z 显示倍率,Local,V09,回到高度图并显示三维受限,不修改坐标、阈值、剖面或单位
+Height.SectionPoint,定位剖面采样点,剖面,SectionPlot,指示曲线点及原始图同一采样索引,有效剖面和来源点可得,剖面或图源改变,-,剖面栏·定位原点,Local,V09,无效段只标断点,不能跨孔寻找最近有效值
+Height.SectionClear,清除查看剖面,剖面,SectionPlot,移除用户临时剖面和游标,存在查看剖面,已更换场景,-,剖面栏·清除,Local,V09,说明无临时剖面,不删除随报告保存的证据
+Evidence.Detail,查看检测依据,证据,ReviewImage ReviewRow HistoryImage ProductionImage,展示原判快照中的检查键、测量、阈值、规则版本、质量和来源,获准运行及目标键，生产图限本次已提交的原判,切板、证据摘要或授权变化,-,证据栏·检测依据,Read,P05,原判未提交只显局部事实，缺依据标原因,生产图留在UI030，不按当前程序重算历史
+Evidence.Registered,打开关联证据…,证据,ReviewImage ReviewRow HistoryImage ProductionImage,按当前对象及来源打开原图、参考、3D 或相邻视野清单,有获准证据索引，生产图限本次已取得的证据,对象、运行或来源版本改变,-,证据栏·关联证据,Read,U01,逐项标出缺失或不可见,生产图限UI030，不借上一板图或打开历史处置
+Review.Draft.Accept,选择接受,本板草稿,ReviewImage ReviewRow,选中本项接受意图，继续填写理由,有效票或已验包的可处理未锁项，证据已读且允许接受,锁定、证据未读、过期或换板,Ctrl+1,处置栏·接受,Local,U01,显示阻断原因和 QA 入口,不表示实际放行
+Review.Draft.Reject,选择拒绝,本板草稿,ReviewImage ReviewRow,选中本项拒绝意图并显示原因要求,有效票或已验包内未锁项可判且证据已核对,占用或包过期、换项、锁定,Ctrl+2,处置栏·拒绝,Local,U01,保留原选择并说明不可判原因,不直接分流
+Review.Draft.Hold,选择暂挂,本板草稿,ReviewImage ReviewRow,选中本项暂挂意图并提示待核事项,有效票或已验包内未锁项允许暂挂,换项、过期、锁定或权限撤回,Ctrl+3,处置栏·暂挂,Local,U01,保留未决并显示责任人,不代替实体隔离
+Review.Draft.Rework,选择返修,本板草稿,ReviewImage ReviewRow,选中本项返修意图，要求工艺原因,有效票或已验包内未锁项有返修请求权且目标明确,锁定、过期或对象变化,Ctrl+4,处置栏·返修,Local,U01,展示缺少的工艺或授权,不代表已修或已发重测
+Review.Draft.Escalate,选择仲裁,本板草稿,ReviewImage ReviewRow,选中需 QA 处理的意图并标记争议,有效票或已验包内未锁项具有升级权,占用或包过期、切板、锁定或权限变化,Ctrl+5,处置栏·仲裁,Local,U01,锁项仅查授权移交要求,主动升级不是移交已经锁定的项
+Review.SaveDraft,记入本板草稿,本板草稿,ReviewImage ReviewRow,将当前明确选择、原因和标注记入本板未提交集合，再定位下一可处理项,限有效票或已验包授权的未锁项，明确选择且该动作所需依据与理由齐全,换项、过期、策略冲突或锁定,Ctrl+Enter,处置栏·记入本板草稿,Local,U01,留在本项并指明缺项,仅记本票草稿或包内候选，不移交也不正式提交
+Review.Board.OpenSummary,打开整板核对,本板草稿,ReviewImage ReviewRow,冻结草稿范围并列出锁定、未处理与冲突，离线仅核包内候选,有当前运行查看权，离线限已验包可见范围,运行、草稿代次、锁、权限、票或包状态改变,Ctrl+Shift+Enter,处置栏·整板核对,Local,U01,作废旧核对快照并重新打开,打开不提交，离线禁止移交与原站提交
+Review.Queue.Inspect,查看队列详情,队列,QueueRow,读来源站、运行、轨道、占用与等待时长,授权可见队列行,队列版本或行键改变,Enter,队列栏·详情,Read,V08,刷新行并报告已移出队列,查看不占票
+Review.Queue.Claim,认领当前任务…,队列,QueueRow,核对来源后单独确认申请有效票，成功读回占用人与期限,在线原站可达且当前任务可领,他人先领、预期版本或主体变化,-,队列栏·认领,Write,V08,冲突时重读占用，未知先查原请求,不抢占、不自动接受或批领
+Review.Batch.Scope,核对批量范围…,批量核对,ReviewMany,逐项列已读、风险、规则、票和排除原因，冻结显式选中键,限同站同运行在线有效票内显式多选，离线包不批量处置,选集、已读标记、风险或租约版本变化,-,队列栏·核对范围,Read,P07,冲突时缩回原选择并列出不可用项,不预选处置，不执行整批提交
+History.Run,查看原始运行,历史,HistoryImage HistoryRow,按来源站及运行键查当时程序、标定、模型、班次和证据,有历史读取权和唯一运行键,水位、站点或运行键改变,-,历史栏·原始运行,Read,P08,显示已归档或缺口,不能用同码最近一板替换
+History.Timeline,查看处置与重测链,历史,HistoryImage HistoryRow,分列原始判定、人判、返修、重测与最终实体反馈,有对应事件的读取权限,原站或查询水位改变,-,历史栏·时间线,Read,P08,标出未同步片段，不补造事件,人判接受不等于已出站
+Production.Position,查看在制板位,生产,ProductionImage ProductionRow,显示当前站、轨道、板位、最后确认时刻与阻断原因,有站点查询权和实体过站键,轨道、过站键或会话代次变化,-,生产栏·板位,Read,P06,位置不明时展示最后确认及待核状态,没有移动、放行和重测副作用
+Production.RouteStatus,查询出站回执,生产,ProductionImage ProductionRow,依原动作键显示请求、受理、传感器确认及待查记录,已登记实体动作与原关联号,关联号、设备代次或实体键变化,-,生产栏·出站待核,Read,P06,保留待核并引导授权人员现场对账,查不到不能自动重发
+Tree.ShowInView,在图中定位,对象树,ProgramTree UnitTree TreeMany,从完整对象键展开祖先并定位图像与属性,对象有可见几何和有效映射,树版本、面别或过滤器变化,-,对象树栏·图中定位,Local,U01,提示已过滤或不可见并给出清除过滤入口,不能按位号跨子板匹配
+Tree.FilterSelection,仅看所选对象,对象树,ProgramTree UnitTree TreeMany,仅改变当前树的可见范围并保留真实选择数,有明确选择,选择集或树版本变化,-,对象树栏·仅看所选,Local,U01,保留原过滤并说明未选对象,过滤不改变检查计划或批量目标
+Tree.ClearFilter,清除对象过滤,对象树,ProgramTree UnitTree TreeMany,恢复当前树的全部获准对象并保留原焦点键,已启用过滤,上下文关闭或根对象更换,-,对象树栏·清除过滤,Local,U01,提示无可清除过滤,不清除权限范围
+Program.Unit.Copy,复制到其他子板…,对象复制,UnitTree,核对子板变换、方向和目标，预览专属码、叉号与例外排除,有明确来源、兼容子板及可编辑草稿,子板变换、候选集合或识别码策略改变,-,拼板栏·复制到其他子板,Read,P03,指出不兼容子板和专属规则,不替代板内阵列或复制条码
+Program.Array.Preview,预览板内阵列…,对象复制,ProgramTree,在同一子板计算位号、方向、间距和冲突清单,有可编辑草稿和已定位的来源对象,面别、范围或位号表改变,-,对象树栏·板内阵列,Read,P03,列出位号重复、越界和禁布冲突,不可跨子板批量制造同名对象
+Program.Parameters.Edit,编辑当前值…,参数,ParameterRow,定位带单位和边界的属性编辑器，暂存输入及理由,可编辑草稿、字段未锁、类型与单位已知,授权、对象或规范版本变化,-,参数栏·编辑,Local,U01,聚焦非法字段并保留原值,不越界裁值，不在焦点丢失时静默保存
+Program.Parameters.RestoreInherited,恢复继承…,参数,ParameterRow,预览删除当前层例外后的有效值、来源与受影响对象,当前层有可删除例外且上层值有效,继承链、锁定或当前版本变化,-,参数栏·恢复继承,Read,P03,提示上层未定义或不可修改,不能默认填零或直接恢复出厂值
+Program.Parameters.Suggestion,查看建议依据,参数,ParameterRow,展示候选、样本域、负例、验证覆盖与保留风险,有与当前快照匹配的建议,真值、标定或样本域变化,-,参数栏·建议依据,Read,P03,标示建议过期并停止采纳,不自动把建议当发布参数
+Program.Draft.Save,保存草稿,草稿,DraftChanges,核对当前差异和对象清单，明确确认后提交带版本补丁并读回新草稿,可编辑、输入合法、影响清单完整且有权,基线、目标、锁、权限或差异摘要变化,Ctrl+S,编程栏·保存草稿,Write,P03,冲突展示基线、本地、当前差异。未知先查原命令,批量只发一个补丁，不能改在线程序
+Program.Draft.Undo,撤销草稿变更…,草稿,DraftChanges,预览上一已保存补丁的反向差异，确认后追加新补丁,同一可编辑草稿有可逆操作,头版本变化或存在未提交编辑,Ctrl+Z,编程栏·撤销,Write,P03,保留当前头并显示冲突对象,不删除审计，活动文本编辑优先
+Program.Draft.Redo,重做草稿变更…,草稿,DraftChanges,预览可重做内容，确认后申请新补丁,撤销后未分叉且可编辑,新增补丁、头变化或未提交编辑,Ctrl+Y,编程栏·重做,Write,P03,说明重做链失效,不能重放设备动作或发布
+List.Detail,打开行详情,记录,ListRow HistoryRow ProductionRow,用行稳定键读取当前行所属页面的已载入详情投影,非分组行且投影可用,翻页、排序或数据代次变化,Enter,列表栏·详情,Local,U01,刷新后请重新选择原记录,不得以行下标代替对象键
+List.Filter,按此值筛选,记录,ListRow HistoryRow ProductionRow,将非敏感字段加入当前页查询条件并明确字段名和值,允许筛选且字段已脱敏,字段重绑或作用域变化,-,列表栏·加入筛选,Local,U01,指出不可筛选字段,只编辑筛选条件，未查询不更新结果数
+List.Columns,选择显示列…,列设置,ListHeader,仅修改个人偏好，保留对象、单位和关键状态列,已载入列定义,页面或权限改变,-,列表栏·列设置,Local,U01,标示不可隐藏的关键列,不能借列选择查看越权数据
+List.ResetLayout,恢复默认列布局,列设置,ListHeader,恢复本页默认列宽、排序外观与冻结列配置,可用的布局版本,用户、视图或布局版本改变,-,列表栏·恢复布局,Local,U01,退回当前布局,不清除业务筛选、未提交草稿或任务
+Alarm.Detail,查看告警详情,告警,AlarmRow,显示告警来源、等级、首末时间、次数、受影响板和关联号,有站点告警读取权限,告警实例或状态版本变化,Enter,告警栏·详情,Read,P06,重读原实例并显示当前状态,查看不算确认已读
+Alarm.RecoveryGuide,查看现场核对项,告警,AlarmRow,按设备和告警实例读取获准规程及责任角色,告警类别和设备版本已知,规程版、设备或站点变化,-,告警栏·核对项,Read,P06,显示缺少匹配规程并引导联系负责人,不复位设备或解除联锁
+Alarm.Acknowledge,确认已读…,告警,AlarmRow,核对单条告警的对象与时间后申请追加已读记录,有当前站权限、单一未读告警且服务在线,告警更新、已关闭、撤权或重复处理中,-,告警栏·确认已读,Write,P06,标出当前版本和已读人，未知先查回执,已读不等于消警、复位、恢复或放行
+Quality.DrillDown,查看样本明细,质量追溯,QualityPoint,按图点的水位、分母、范围和时区打开纳入记录,查询范围和数据水位可还原,查询刷新或时区范围改变,-,图表栏·样本明细,Read,P08,显示原水位不可用并提示重新查询,不能悄悄切成当前批次
+Quality.Limits,查看限值来源,质量追溯,QualityPoint,分开展示规格限、控制限、版本与依据,当前图点有关联限值,图表或限值版变化,-,图表栏·限值来源,Read,P08,未提供时明确显示缺失,不允许拖动改工艺参数
+Program.Inspection.Disable,停用检测项…,变更范围,CheckRow CheckMany,UI161 预览停用影响和缺口，不移除定义,明确选中启用项，有编辑权,目标集合、依赖或锁改变,-,检查项工具栏·停用,Read,P03,保留上游并列出受影响项和覆盖缺口,不产生合规免检
+Program.Inspection.Enable,启用检测项…,变更范围,CheckRow CheckMany,核原引用与标定后预览恢复检查,明确选中已停用项，有编辑权,依赖、硬件范围或锁改变,-,检查项工具栏·启用,Read,P03,定位失效引用并要求重绑,历史验证不自动恢复
+Program.Inspection.Remove,移除检测项…,变更范围,CheckRow CheckMany,UI161 展示待移除项、专属窗及仍被引用资源,焦点在检查行且有草稿编辑权,选区、锁、基线或依赖图变化,Delete,检查项工具栏·移除检测项,Read,P03,未解下游或锁定时列原因，保留原项,不得级联移除或删除库
+Program.Roi.Remove,移除窗口…,几何,WindowRow,只预览解除当前项对此窗的引用，列出其它使用者,活动窗口行且当前草稿可编辑,目标或引用计数改变,Delete,属性栏·移除窗口,Read,P03,缺失必需角色显示替换或修复入口,不能移除检查项和元件
+Program.Roi.Detach,创建独立窗口…,几何,WindowRow,保留原引用供其他检查使用，当前项预览局部副本,共用窗口、允许本地覆盖,模板、几何或绑定版本改变,-,属性栏·创建独立窗口,Read,P03,锁定时显示维护归属,不修改元件库和其他引用方
+Program.Equipment.OpenDebugDrawer,相机与光源…,取像,DebugSource,打开 UI179，保留视点和编辑锚点，查看已载候选,编程角色及单一来源,对象变更或权限失效,-,影像栏·相机与光源,Local,U01,无可比图时显示需重新取像,不会发灯控或触发
+Program.Mark.TryFind.Local,试找标记,定位,MarkGroup,仅用当前组固定原帧及草稿代次，通过既有预览端口返回两点和独立原因,有编程权限，组内槽完整，标定与方法相容,换面、换帧、编辑失效,-,UI180·试找标记,Read,P04,指出失败点与可恢复项，旧回包只记诊断,不得采图、签发或另建定位引擎
+Session.Mode.Select,选择工作模式…,启动,ModeChooser,只在启动前台选择获准宿主，现场先自检，离线限回放或仿真,启动阶段，未持控制权，现场未决事项独立保持,已登录或宿主已绑定,-,UI001·工作模式,Local,U01,返回原入口，提示先退出当前工作区,不创建生产权限、不解除未决动作
+View.InspectionTimeline.ToggleAnimation,流程动画,显示,Timeline,切换本地动效并保留数量、超时、告警及时间戳,有运行页查看权,离开该用户工作区,-,运行页·流程动画,Local,U01,保持静态阶段信息,不估算进度、不重发动作

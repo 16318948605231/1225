@@ -1,0 +1,31 @@
+issueId,severity,evidenceLevel,sourceId,requirementId,file,location,pageOrRoute,task,reproduction,expected,observed,impact,owner,change,verification,openRisk,status
+C001,高,脚本反例,S027,R13,ui/04-usability-gates.md,两点刚体,UI180,V02-A,水平、垂直和对角两点均试一次,满足基线时可用，重合拒绝,共线阻断没有按模型区分,正常板不能建程,V02,刚体独立规则，留出验点与生产点分开,vision/diagnostic-check.py,真实标定和页面,指导已修，产品待验
+C002,低,脚本反例,S027,R13,vision/geometry.md,mark-point-pair.json,UI180,V02-A,复算两组不同平移的示例,分别得到各自正确输出,两例数学均正确，无统一测试标识,误抄输入与期望,V02,按单一夹具 ID 复用,vision/fixtures/mark-point-pair.json,产品坐标链,指导已修，产品待验
+C003,高,离屏控件,S044,R28,ui/03-interactions.md,UX12,UI062,U01-A,第二次已完成，第一次后到,保留最新结果，旧回包不改变当前卡,原验收还要求显示过期,误导调参,U01,按对象和代次过期，当前错误不复用旧值,audit/layout/probe.txt 及 scenarios.py,产品并发和切面,指导已修，产品待验
+C004,高,脚本反例,S046,R15,vision/two-d.md,EmptyConfirmed,D02,P05-A,在位证据强，分别注入实测低反证和缺证,应装先 OK 后 Uncertain，DNP 先 NG 后 Uncertain,反证不足混淆了低值和不可判,漏报多贴或误报缺件,P05,分类后单次映射,vision/diagnostic-check.py,实图阈值及遮挡,指导已修，产品待验
+C005,高,脚本反例,S028,R13,vision/geometry.md,MarkFallbackEligibility,UI180,V02-A,低分与歧义并存,不切备用,仅靠低分文字难表达多故障优先级,错板定位,V02,逐点原因和整对合资格判定,vision/diagnostic-check.py,实机候选质量,指导已修，产品待验
+C006,高,脚本反例,S009,R37,design/station.sql,DEFERRABLE INITIALLY DEFERRED,UI133,SQL,仅提交许可，另试 Held 后复用旧序号,前者整笔失败，后者必须新键和新许可,原测试已有 Held 封存，缺少孤立许可提交约束,异常恢复误用授权,Data,增加延迟外键及非 Pass 目的地检查,delivery/check.py database,设备实物对账,指导已修，产品待验
+H01,高,脚本反例,S068,R43,performance/capacity.py,MAX_BYTES,UI150,I04-B,双头不同尺寸共用链路并改变步幅,重算峰值与传输下界,示例容易被当固定规格,容量不足或错误限像素,I04,逐布局逐槽求和和溢出检查,performance/capacity.py --self-test,实际可用带宽与峰值,指导已修，产品待验
+H02,高,文档推演,S068,R11,design/capability-snapshot.md,ImagingCapabilitySnapshot,UI115,H01-A,更换相机，像素总数相同但格式变,按头实读，受影响能力重核,设备属性散见多处,错误解包或复用旧标定,H01,统一快照和模式变更处理,capacity.py 及 W26,待选相机 SDK,指导已修，产品待验
+H03,高,文档推演,S002,R41,vision/operator-probes.md,OperatorProbeReport,D02,V04-A,托管编译通过而目标原生算子未跑,不启用所依赖能力,仅有签名和静态测试,编译成功但实测失败,V04,按节点、版本、输入域和清理证据验收,vision/operators.csv 未运行项,目标机原生探针,规格已修，现场待证
+H04,高,文档推演,S050,R23,design/capability-snapshot.md,PatternReceipt,UI118,H01-B,投影序号错位而帧数正确,拒绝错误序列，禁止进入高度融合,缺跨设备逐槽确认格式,错误高度看似有效,H01,方向、图案与实拍证据分开核验,scenarios.py pattern_provenance,标准件与同步实测,规格已修，现场待证
+M01,中,文档推演,S033,R22,vision/geometry.md,StitchViewMode,UI056,V02-B,拼缝元件落在重叠区,从原图唯一计量,显示与量测资格缺显式标识,重复判定,V02,分导航和原域联合量测资格,vision/diagnostic-check.py,拼缝与亮度实测,指导已修，产品待验
+M02,高,脚本反例,S049,R19,design/capability-snapshot.md,OpticalStateKey,UI179,P03-A,同 FOV 切换曝光、灯或图案,仅等价且获准的观测可合并,相同物理条件未列全,串光或少拍,P03,状态键、互扰矩阵和重复观测序号,scenarios.py slot_reuse,真实灯控时序,指导已修，产品待验
+M03,中,文档推演,S065,R43,performance/adaptive-profiles.md,ProfileDigest,UI150,KS,把单视野数值带到整板,不同范围分账,报告缺统一范围键,节拍误读,QA,分组及档案摘要,performance/analyze.py --self-test,各层实测,指导已修，产品待验
+M04,中,文档推演,S039,R24,performance/adaptive-profiles.md,ComputePolicy,UI176,V07-B,双头重建同时 OCR 推理,统一预留，失败不换后端,多域可能重复计算可用资源,长尾积压,V07,统一资源预算并锁定推理设备,分域压力矩阵,CPU/GPU 长稳,规格已修，现场待证
+U01,高,文档推演,S037,R20,ui/commands.csv,Program.Equipment.OpenDebugDrawer,UI179 UI180,U01-B,离线打开调光后试找 Mark,编程可看缓存、只读试找，实采另核权,页面缺统一命令键,越层直调或离线无法编程,U01,分离两个宿主与动作种类,delivery/check.py 及 W26 W28,真实权限和焦点,指导已修，产品待验
+U02,高,脚本反例,S041,R21,vision/profile-parameters.csv,PathMode,UI065,P03-B,逐行改蛇形，再试手排漏点,不改触发方式，漏点拒绝,路径选项未结构化,缺视野或擅改触发,P03,四种次序独立于走停和飞拍,scenarios.py paths,运动安全和路径实耗,指导已修，产品待验
+U05,中,离屏控件,S058,R29,ui/10-forms.md,1160,UI056,KU,在 1280×640 DIP 编辑并改值,ROI、参数和结果同屏,原小窗切页会遮住反馈,重复切换,UI,紧凑断点和最小空间,audit/layout/probe.txt,完整 WPF、任务栏和真实人测,规格已修，现场待证
+U06,中,文档推演,S037,R20,engineering/editing.md,UI179,UI179,P06-B,编程员请求新照明样本,维护接管再交还同一对象,联调交接不清,丢草稿或误触发,P06,保留请求及回到原上下文,W28,现场试采,规格已修，现场待证
+U07,高,文档推演,S055,R26,ui/commands.csv,Session.Mode.Select,UI001,U01-A,离线编程再返回现场,无硬件写权，现场须重新核自检,宿主与运行模式易混,误写生产或错误锁机,U01,启动前选择宿主与三种运行模式分开,W26,新进程和服务现场验证,指导已修，产品待验
+U08,中,文档推演,S059,R30,ui/commands.csv,ToggleAnimation,UI027,U01-B,关闭动效时注入断流,仍显示真实时间和故障,偏好与业务进度混淆,错误推断完成,U01,本地开关单独登记,W27,事件回放与理解度,指导已修，产品待验
+U09,高,文档推演,S043,R04,ui/09-station-flows.md,RequiredSides,UI172 UI175,P06-B,双面程序载入单上机,拒绝启用，诊断缺失下头,产品面与启用头易混,漏检一面,P06,分开配置及显示绑定差异,delivery/check.py topology,实装停用头安全,指导已修，产品待验
+U10,中,文档推演,S047,R25,engineering/editing.md,W24,UI049,U01-2D,未知件提取候选，遇脚序相反实例,回原待办并排除不兼容项,建库闭环分散,跨板误套参数,U01,区分本板补丁和库批准,W24,真实料号与权限,指导已修，产品待验
+X01,高,脚本反例,S042,R05,design/contracts.md,expectedClampEpoch,UI027,P06-B,下一板早绑定，上一板夹紧仍有效,无本板证明不得触发,受理和夹紧两阶段混写,跨板复用许可,P06,预分配键与实物读回分离,scenarios.py stable_profile,控制卡周期与传感器,指导已修，产品待验
+X02,中,脚本反例,S068,R43,design/contracts.md,PathCostSummary,UI150,API,同计划连续两板，实际触发号不同,归同一性能档，执行证据不互用,动态键可能进入计划摘要,统计分散或循环引用,Lead,稳定摘要、预算附表与执行封套分开,scenarios.py stable_profile,产品序列化复核,指导已修，产品待验
+X03,高,脚本反例,S068,R43,performance/analyze.py,compare_example,UI150,G2,单曝 8000×6000 仍填 A,只给本档统计,原脚本会用 250 ms 判定,错误验收,QA,默认不比线，显式样例须精确匹配,performance/analyze.py --self-test,实机单独签署,指导已修，产品待验
+X04,高,脚本反例,S066,R44,delivery/schedule.py,def candidates,BASE,BASE,一席 API 已领或四席均满,不再推荐新任务,原逻辑只扣冲突资源,超额并发,Lead,扣除已占席并检查冲突与前置,delivery/schedule.py --self-test,实际领取与合并,指导已修，产品待验
+X05,中,脚本反例,S025,R08,operations/line.md,使用本机,UI171,P06-A,中心失联，本机不可写或无待传,失败优先，无积压不声称暂存,断网提示没有区分事实,错误相信已保存,P06,按已提交待传数显示,scenarios.py startup,真实落盘和补传,指导已修，产品待验
+X06,中,文档推演,S050,R23,ui/11-visual-review.md,B11,UI076,G3,维护岗试图直接查剖面,授权岗位接手,原反例未区分附加观察人,越权或走查中止,QA,拆分核证责任,role-audit.csv B11,登录权限实测,指导已修，产品待验
+X07,中,文档推演,S068,R43,delivery/tasks.csv,无 12MP 基准相机,G2,G2,无结构光或无基准相机试验二维,独立标本档，参考试验留未测,早期可能隐含依赖后期能力,错误阻塞或扩大验收,QA,区分 KS 和 G2、G3、G4,scenarios.py assignment,首件与正式验收,指导已修，产品待验
+X08,中,文档推演,S048,R26,ui/walkthroughs.csv,W15,UI070,U01-2D,缺下侧图或停用头未知仍走到末页,只核禁用原因,走查页面列表像无条件授权,越过前置,U01,W14 和 W15 负例单列禁用,role-audit.csv B01 B02,真实 UI 阻断,指导已修，产品待验

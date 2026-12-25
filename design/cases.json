@@ -1,0 +1,473 @@
+{
+  "format": "aoi.guide.cases/1",
+  "mode": "Simulation",
+  "purpose": "Service",
+  "scope": "只检验状态、覆盖、复判与放行守卫。输入为测试投影，expected 为独立预期。第三项只模拟质量和状态前提，未列外部条件按已满足处理。仿真禁止发送实体动作及生产消息。",
+  "inspection": [
+    {
+      "id": "T01",
+      "items": [
+        "OK",
+        "OK"
+      ],
+      "skips": 0,
+      "expected": [
+        "Completed",
+        "OK",
+        true
+      ]
+    },
+    {
+      "id": "T02",
+      "items": [
+        "OK",
+        "NG"
+      ],
+      "skips": 0,
+      "expected": [
+        "Completed",
+        "NG",
+        false
+      ]
+    },
+    {
+      "id": "T03",
+      "items": [
+        "NG",
+        "NotObservable",
+        "Uncertain"
+      ],
+      "skips": 0,
+      "expected": [
+        "Completed",
+        "NG",
+        false
+      ]
+    },
+    {
+      "id": "T04",
+      "items": [
+        "Uncertain",
+        "NotObservable"
+      ],
+      "skips": 0,
+      "expected": [
+        "Completed",
+        "NotObservable",
+        false
+      ]
+    },
+    {
+      "id": "T05",
+      "items": [
+        "OK",
+        "Uncertain"
+      ],
+      "skips": 1,
+      "expected": [
+        "Completed",
+        "Uncertain",
+        false
+      ]
+    },
+    {
+      "id": "T06",
+      "items": [],
+      "skips": 3,
+      "expected": [
+        "Completed",
+        "NotObservable",
+        false
+      ]
+    },
+    {
+      "id": "T07",
+      "items": [
+        "OK"
+      ],
+      "skips": 2,
+      "expected": [
+        "Completed",
+        "OK",
+        true
+      ]
+    },
+    {
+      "id": "T08",
+      "items": [
+        "OK"
+      ],
+      "skips": 0,
+      "failure": "MissingFrame",
+      "expected": [
+        "Incomplete",
+        null,
+        false
+      ]
+    },
+    {
+      "id": "T09",
+      "items": [
+        "NG"
+      ],
+      "skips": 1,
+      "failure": "WorkerCrash",
+      "expected": [
+        "Failed",
+        null,
+        false
+      ]
+    },
+    {
+      "id": "T10",
+      "items": [
+        "OK"
+      ],
+      "skips": 0,
+      "failure": "EvidenceMissing",
+      "expected": [
+        "Incomplete",
+        null,
+        false
+      ]
+    },
+    {
+      "id": "T11",
+      "items": [
+        "OK"
+      ],
+      "skips": 0,
+      "blocked": "StaleInterlock",
+      "expected": [
+        "Completed",
+        "OK",
+        false
+      ]
+    },
+    {
+      "id": "T12",
+      "items": [
+        "OK"
+      ],
+      "skips": 0,
+      "blocked": "UnknownRoute",
+      "expected": [
+        "Completed",
+        "OK",
+        false
+      ]
+    }
+  ],
+  "review": [
+    {
+      "id": "R01",
+      "groups": [
+        "Accept",
+        "Rework"
+      ],
+      "expected": "Rework"
+    },
+    {
+      "id": "R02",
+      "groups": [
+        "Accept",
+        "Hold",
+        "Reject"
+      ],
+      "expected": "Hold"
+    },
+    {
+      "id": "R03",
+      "groups": [
+        "Reject",
+        "Escalate",
+        "Rework"
+      ],
+      "expected": "Escalate"
+    },
+    {
+      "id": "R04",
+      "groups": [
+        "Accept",
+        "Accept"
+      ],
+      "expected": "Accept"
+    },
+    {
+      "id": "R05",
+      "groups": [
+        "Rework",
+        "Reject"
+      ],
+      "expected": "Reject"
+    },
+    {
+      "id": "R06",
+      "groups": [
+        "Accept"
+      ],
+      "unresolved": 1,
+      "expected": "Hold"
+    }
+  ],
+  "submission": [
+    {
+      "id": "C01",
+      "command": "c1",
+      "lease": "v1",
+      "expectedVersion": 4,
+      "groups": [
+        [
+          "F1",
+          "Accept"
+        ],
+        [
+          "F2",
+          "Rework"
+        ]
+      ],
+      "expected": [
+        "Committed",
+        5,
+        1
+      ]
+    },
+    {
+      "id": "C02",
+      "command": "c1",
+      "lease": "v1",
+      "expectedVersion": 4,
+      "groups": [
+        [
+          "F1",
+          "Accept"
+        ],
+        [
+          "F2",
+          "Rework"
+        ]
+      ],
+      "expected": [
+        "Duplicate",
+        5,
+        1
+      ]
+    },
+    {
+      "id": "C03",
+      "command": "c1",
+      "lease": "v1",
+      "expectedVersion": 4,
+      "groups": [
+        [
+          "F1",
+          "Accept"
+        ],
+        [
+          "F2",
+          "Accept"
+        ]
+      ],
+      "expected": [
+        "KeyConflict",
+        5,
+        1
+      ]
+    },
+    {
+      "id": "C04",
+      "command": "c2",
+      "lease": "old",
+      "expectedVersion": 4,
+      "groups": [
+        [
+          "F2",
+          "Accept"
+        ]
+      ],
+      "expected": [
+        "Conflict",
+        5,
+        1
+      ]
+    }
+  ],
+  "topology": [
+    {
+      "id": "H01",
+      "installed": "T",
+      "enabled": "T",
+      "required": "T",
+      "events": "T",
+      "expected": [
+        1,
+        "OK"
+      ]
+    },
+    {
+      "id": "H02",
+      "installed": "T",
+      "enabled": "T",
+      "required": "TB",
+      "events": "-",
+      "expected": [
+        0,
+        "Reject"
+      ]
+    },
+    {
+      "id": "H03",
+      "installed": "TB",
+      "enabled": "TB",
+      "required": "T",
+      "events": "T",
+      "expected": [
+        1,
+        "OK"
+      ]
+    },
+    {
+      "id": "H04",
+      "installed": "TB",
+      "enabled": "T",
+      "required": "T",
+      "events": "T",
+      "expected": [
+        1,
+        "OK"
+      ]
+    },
+    {
+      "id": "H05",
+      "installed": "TB",
+      "enabled": "T",
+      "required": "TB",
+      "events": "-",
+      "expected": [
+        0,
+        "Reject"
+      ]
+    },
+    {
+      "id": "H06",
+      "installed": "TB",
+      "enabled": "TB",
+      "required": "TB",
+      "events": "BT",
+      "expected": [
+        2,
+        "OK"
+      ]
+    },
+    {
+      "id": "H07",
+      "installed": "TB",
+      "enabled": "TB",
+      "required": "TB",
+      "events": "T",
+      "expected": [
+        2,
+        "Incomplete"
+      ]
+    },
+    {
+      "id": "H08",
+      "installed": "TB",
+      "enabled": "TB",
+      "required": "TB",
+      "events": "TTB",
+      "expected": [
+        2,
+        "OK"
+      ]
+    },
+    {
+      "id": "H09",
+      "installed": "TB",
+      "enabled": "TB",
+      "required": "TB",
+      "events": "TX",
+      "expected": [
+        2,
+        "Incomplete"
+      ]
+    },
+    {
+      "id": "H10",
+      "installed": "TB",
+      "enabled": "TB",
+      "required": "TB",
+      "events": "TN",
+      "expected": [
+        2,
+        "NG"
+      ]
+    },
+    {
+      "id": "H11",
+      "installed": "TB",
+      "enabled": "TB",
+      "required": "B",
+      "events": "B",
+      "expected": [
+        1,
+        "OK"
+      ]
+    },
+    {
+      "id": "H12",
+      "installed": "T",
+      "enabled": "TB",
+      "required": "T",
+      "events": "-",
+      "expected": [
+        0,
+        "Invalid"
+      ]
+    },
+    {
+      "id": "H13",
+      "installed": "TB",
+      "enabled": "-",
+      "required": "T",
+      "events": "-",
+      "expected": [
+        0,
+        "Invalid"
+      ]
+    },
+    {
+      "id": "H14",
+      "installed": "TB",
+      "enabled": "TB",
+      "required": "-",
+      "events": "-",
+      "expected": [
+        0,
+        "Reject"
+      ]
+    },
+    {
+      "id": "H15",
+      "installed": "TB",
+      "enabled": "TB",
+      "required": "TB",
+      "events": "BB",
+      "expected": [
+        2,
+        "Incomplete"
+      ]
+    },
+    {
+      "id": "H16",
+      "installed": "TB",
+      "enabled": "TB",
+      "required": "TB",
+      "events": "TF",
+      "expected": [
+        2,
+        "Failed"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "fixtureId": "MARK-RIGID-PAIR-001",
+  "version": 1,
+  "coordinateSystem": "CartesianXY_mm_y_up",
+  "pointOrder": "P1_then_P2",
+  "model": "two_point_rigid_no_scale",
+  "nominal": {
+    "P1": [
+      10.0,
+      20.0
+    ],
+    "P2": [
+      50.0,
+      20.0
+    ]
+  },
+  "measured": {
+    "Q1": [
+      12.0,
+      18.0
+    ],
+    "Q2": [
+      12.0,
+      58.0
+    ]
+  },
+  "query": [
+    20.0,
+    25.0
+  ],
+  "expected": {
+    "thetaDeg": 90.0,
+    "mapped": [
+      7.0,
+      28.0
+    ]
+  },
+  "guards": [
+    "finite_points",
+    "positive_minimum_baseline",
+    "both_baselines_at_least_minimum",
+    "span_error_within_limit",
+    "point_order_valid",
+    "check_independent_holdouts_during_qualification"
+  ],
+  "sourceOfTruth": "vision/fixtures/mark-point-pair.json",
+  "formula": "Q = Q1 + R(theta) (P - P1), theta = wrap(arg(Q2 - Q1) - arg(P2 - P1)), CCW positive, [-180,180) deg",
+  "guardExamples": {
+    "minimumBaselineMm": 5.0,
+    "maxDistanceErrorMm": 0.125,
+    "maxAbsAngleDeg": 100.0,
+    "maxHoldoutErrorMm": 0.05
+  },
+  "negativeCases": [
+    {
+      "id": "coincident",
+      "Q2": [
+        12,
+        18
+      ],
+      "reason": "Baseline"
+    },
+    {
+      "id": "short",
+      "Q2": [
+        12,
+        22
+      ],
+      "reason": "Baseline"
+    },
+    {
+      "id": "distance",
+      "Q2": [
+        12,
+        58.126
+      ],
+      "reason": "Distance"
+    },
+    {
+      "id": "swapped",
+      "Q1": [
+        12,
+        58
+      ],
+      "Q2": [
+        12,
+        18
+      ],
+      "orderVerified": false,
+      "reason": "Order"
+    },
+    {
+      "id": "unapproved-angle",
+      "Q2": [
+        -28,
+        18
+      ],
+      "reason": "Angle"
+    },
+    {
+      "id": "holdout-failed",
+      "holdoutErrorMm": 0.051,
+      "reason": "Holdout"
+    }
+  ],
+  "orientationCases": [
+    {
+      "id": "vertical",
+      "P2": [
+        10,
+        60
+      ],
+      "Q2": [
+        12,
+        58
+      ],
+      "thetaDeg": 0,
+      "mapped": [
+        22,
+        23
+      ]
+    },
+    {
+      "id": "diagonal",
+      "P2": [
+        40,
+        50
+      ],
+      "Q2": [
+        -18,
+        48
+      ],
+      "thetaDeg": 90,
+      "mapped": [
+        7,
+        28
+      ]
+    },
+    {
+      "id": "minimum-baseline",
+      "P2": [
+        15,
+        20
+      ],
+      "Q2": [
+        12,
+        23
+      ],
+      "thetaDeg": 90,
+      "mapped": [
+        7,
+        28
+      ]
+    },
+    {
+      "id": "distance-at-limit",
+      "P2": [
+        50,
+        20
+      ],
+      "Q2": [
+        12,
+        58.125
+      ],
+      "thetaDeg": 90,
+      "mapped": [
+        7,
+        28
+      ]
+    }
+  ]
+}

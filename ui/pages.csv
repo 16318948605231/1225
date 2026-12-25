@@ -1,0 +1,183 @@
+﻿pageId,parentId,kind,title,viewModel,roles,entry,guard,primary,result,failure,back,owner,test,reference
+UI001,ROOT,Root,工位外壳,ShellViewModel,Operator|Programmer|Reviewer|QA|Maintenance|Admin|Guest,登录前选择受准宿主。在线核站点同代自检，离线编程用 Replay，合成用 Simulation,Session.Mode.Select 仅在登录前可用。经 UI171 核对所选宿主，未绑定在线站仅开受限配置,显示启动模式、设备校验进度、结果和诊断入口,自检通过后开放实名登录；失败保持受限诊断与安全停止,必要设备失败不开放在线正常登录。本机库、中心库和 MES 故障只提示，接板资格另核,关闭客户端保留站点服务,U01,返回 Live 重核同代自检，重开客户端不重复实机动作，离线不打开设备,01-system.md
+UI002,UI001,Page,实名登录,SessionViewModel,Operator|Programmer|Reviewer|QA|Maintenance|Admin|Guest,设备自检通过后实名登录，或已认证会话退出重登,可信终端；在线必要设备校验通过；离线模式明确标识,用户名、密码、记住用户名、登录、错误反馈与语言选择,登录成功进入岗位；语言正常退出应用时保存,账号或密码错误显示短提示和关联号；取消回未认证壳,返回模式选择或退出,I01,取消后迟到登录不能开工作区,views/login.png
+UI003,UI002,Step,岗位与查看范围,SessionViewModel,Operator|Programmer|Reviewer|QA|Maintenance|Admin,验证成功或头像切换岗位,有可用授权,选站轨班次与岗位,加载本岗位默认页,无合法范围只可切换身份,返回重新验证,I01|U01,换站后原控制票不可用,06-station-setup.md
+UI004,UI003,Page,接班核对,SessionViewModel,Operator|Maintenance,选择生产或维护交接,有交接查看权，签收须交接权限及当前快照,核对班次、在制板、报警及未决动作后签收,显示签收记录与待核项，控制权另行申请,快照变化重核差异或超时查原签收,返回不撤销已签收也不接管,P06,签收不启动设备,06-station-setup.md
+UI005,UI004,Dialog,申请控制,SessionViewModel,Operator|Maintenance,接班页控制区域,控制范围及现场许可有效,核对占用和代次后申请,显示本次实际控制范围,占用冲突展示持有人,取消回接班表,P06,两端同时申请只有一方取得控制,06-station-setup.md
+UI006,UI004,Drawer,交班说明,SessionViewModel,Operator|Maintenance,头像交班或交接单详情,本班责任权限,登记未结项与接手人,留存快照及签收进度,缺席依获准见证规则处理,关闭回交接单保留未结项,P06,跨日工单不重建在制,06-station-setup.md
+UI007,UI001,Overlay,锁屏与解锁,SessionViewModel,Operator|Programmer|Reviewer|QA|Maintenance|Admin|Guest,锁定或会话失效,终端状态可核对,重新认证并刷新授权,本人可核对新状态及合法草稿且安全停止入口常驻,失效则维持遮蔽,退出身份回登录不恢复旧票,I01|U01,锁屏遮蔽全部敏感浮窗且仍可请求本机安全停止,06-station-setup.md
+UI008,UI001,Dialog,切换用户与退出,SessionViewModel,Operator|Programmer|Reviewer|QA|Maintenance|Admin,头像退出或换人,已读未结影响,选交班或仅退出工作区,旧票作废并清空原视图,退出异常保持锁定,取消回原页且不改控制权,I01|U01,换人看不到前一人草稿,06-station-setup.md
+UI009,UI001,Drawer,工位与模式,ShellViewModel,Operator|Programmer|Reviewer|QA|Maintenance|Admin,壳顶栏站点和模式,已授权目标范围,只切查看范围，运行宿主只在退出登录后更换,重建快照与订阅,资源不可用保留原上下文,关闭回原任务控件,U01,不把在线控制票带入回放，不用本页改变运行宿主,03-interactions.md
+UI010,UI001,Drawer,命令搜索,ShellViewModel,Operator|Programmer|Reviewer|QA|Maintenance|Admin,Ctrl+K或壳搜索,当前焦点允许,搜索并打开既有入口,进入同一命令处理器,失效结果提示重搜,Esc回原控件,U01,撤权后旧结果不能执行,03-interactions.md
+UI011,UI001,Drawer,任务帮助,ShellViewModel,Operator|Programmer|Reviewer|QA|Maintenance|Admin,F1或字段帮助,有页面与字段版本,定位当前任务说明,展示适用版本与恢复入口,无匹配标注缺失,关闭恢复字段焦点,U01,编辑数值求助不丢输入,03-interactions.md
+UI012,UI001,Drawer,待核命令,ShellViewModel,Operator|Programmer|Reviewer|QA|Maintenance|Admin,壳顶部待核计数,有该对象查询权,按原命令键查询回执,显示最后可信阶段及归属页,未知保留查证入口,关闭回原任务不中断查证,U01,重开工作站未知动作不重发,03-interactions.md
+UI013,UI001,Dialog,未保存变更,ShellViewModel,Operator|Programmer|Reviewer|QA|Maintenance|Admin,离开有编辑缓冲的页面,本人有权继续编辑,选保留草稿或放弃本地改动,依原任务契约保存或退出,保存失败留在当前草稿,取消回原编辑点,U01,关闭叉号不丢弃草稿,03-interactions.md
+UI014,UI001,Dialog,版本冲突,ShellViewModel,Operator|Programmer|Reviewer|QA|Maintenance|Admin,原任务保存被拒,有权读新旧版本,比较基线和本次改动,展示需重核的字段或对象,无新版本只保留合法本地差异,返回原页重新验证,U01,旧确认不能写新版,03-interactions.md
+UI015,UI001,Dialog,高影响动作核对,ShellViewModel,Operator|Programmer|Reviewer|QA|Maintenance|Admin,原页点需独立确认的动作,已冻结目标和影响清单,复核后交回原动作处理器,原页展示唯一请求回执,任一守卫失效关闭旧确认,默认返回且不提交,U01,双击不得生成第二次请求,03-interactions.md
+UI016,UI001,Menu,上下文菜单,ShellViewModel,Operator|Programmer|Reviewer|QA|Maintenance|Admin,对象处右击或Shift+F10,通过当前命中与焦点守卫,打开当前上下文的命令组,复用工具栏处理器,目标变更收回菜单,Esc回触发控件,U01|V09,键盘打开命中当前对象,views/context.png
+UI017,UI016,Menu,重叠对象消歧,ShellViewModel,Operator|Programmer|Reviewer|QA|Maintenance|Admin,同一点有多个可见目标,仅授权且可命中对象,高亮并确认一个对象,关闭菜单同步选择,无合法候选不泄漏数量,取消还原原选择,V09,Enter仅确认目标不执行编辑,07-context-menus.md
+UI018,UI001,Drawer,图像检查器,ShellViewModel,Operator|Programmer|Reviewer|QA|Maintenance|Admin,图像工具栏检查器,有获准图层与源域,查看通道像素和显示映射,原值与显示值分栏,未载原始层标注预览,关闭回原图保持当前变换,U01|V09,改伽马不改曝光和检测输入,01-system.md
+UI019,UI001,Overlay,浮动证据窗,ShellViewModel,Operator|Programmer|Reviewer|QA|Maintenance|Admin,证据页打开独立视口,有图像与窗口授权,按来源键显示独立视图,窗口常驻站轨模式和来源,失联标最后有效快照,关闭回母页并释放本窗租约,U01|V09,撤权及锁屏同时遮蔽所有图窗,01-system.md
+UI020,UI001,Drawer,安全停止请求,SessionViewModel,Operator|Programmer|Reviewer|QA|Maintenance|Admin|Guest,登录页或壳固定入口含应用锁屏及模态,任何人可请求，未认证仅由受信终端归属已核本机,明确点请求安全停止,显示受理及实际状态且不泄露敏感信息,无可信通道提示请求未确认及现场处置不排队,关闭不取消请求,I01|P06,未认证仅记录可信终端不借旧身份且不能请求复位,06-station-setup.md
+UI021,UI001,Page,生产任务,OrderQueueViewModel,Operator,生产区任务或操作员首页,已登录目标站轨,筛选并定位工单,展示来源程序与各阶段数量,断流显示水位不置零,返回生产区保留筛选,P06,同轨重测同码不自动选最近一条,02-workspaces.md
+UI022,UI021,Drawer,工单来源与核单,OrderQueueViewModel,Operator,任务列表详情或获准开单,核单权有效且开单另授,核对批次物料计划及程序,记录版本和核对状态,订单冲突列出源字段,关闭回该订单行,P06|P09,MES撤单不删除在制事实,02-workspaces.md
+UI023,UI021,Dialog,扫码冲突,OrderQueueViewModel,Operator,扫描命中重复或异常,身份规则版已知,核对码制轨道与过站历史,定位唯一候选或待核,无法区分转隔离流程,取消回扫码框不绑定,P06,尾随回车不启动运行,02-workspaces.md
+UI024,UI021,Page,换型预检,SetupCheckViewModel,Operator|Maintenance,工单换型或受派的设备核查,站轨与目标工单在授权范围内，维护员仅限受派对象,对照旧在制与新工装版本,显示清线及逐项预检结果,读回陈旧导航到对应设备,回原工单或设备树保留阻断项,P06,仅上侧机载入双面程序提示缺下头，禁止启用,02-workspaces.md
+UI025,UI024,Step,站点版本启用,SetupCheckViewModel,Operator|Maintenance,换型页版本差异,可查换型差异，确认须已发布且有启用许可和安全条件,核精确清单后申请启用,实读及激活代次核实后显示生效站轨仍待首件,部分写入或实读不明阻断受影响轨,返回预检追踪原请求,P06,共享设备约束冲突时不可激活双面计划,06-station-setup.md
+UI026,UI024,Step,首件核证,SetupCheckViewModel,Operator|Maintenance,换型页首件检查,按权查看，试验须隔离会话及专用许可和双签,操作员只读，获权维护员申请资格验证并按原键核实,显示资格结果及剩余复机条件,首件缺证不得启动,返回预检不自动接板,P06,资格结果不计良率,06-station-setup.md
+UI027,UI021,Page,生产运行,RunMonitorViewModel,Operator,打开当前 PCB 的板级运行,Live 生产、正确站轨和有效程序快照,按本板绑定头列已采与已检，流程栏可切换动效,按真实回执更新，等待集合等于本板绑定头,必需头故障或未知则整板待核，禁用动画补足,返回任务列表不停止服务,P06,关闭动效仍显示真实进度。切轨后地图及命令目标一致,views/production.png
+UI028,UI027,Dialog,暂停恢复与结束,RunMonitorViewModel,Operator,运行栏选定一个动作,控制权及设备状态允许,核对停止接板与在制影响,显示暂停中或实际终态,设备异常转报警核对,取消回运行且不发请求,P06,恢复到Ready未自动开始,03-interactions.md
+UI029,UI027,Tab,实时板图,LiveMapViewModel,Operator,当前板地图或视野列表,有关联运行及槽位,点击冻结观察或恢复跟随,标明观察暂停和生产进度,槽缺失标记具体位置,返回监视不改变计划,P06|V09,冻结后新板不覆盖原图,views/production.png
+UI030,UI029,Drawer,采集槽与本次检测依据,LiveMapViewModel,Operator,选择槽位或生产图查看依据与关联证据,有本次运行及目标槽位读权，查看原判须已提交,核对预期实际及获准原判证据,仅在本次运行内按槽和检查键定位,原判未提交仅显示已取得的局部事实,关闭回原视野,P06|V09,不进入历史查询或复判且错槽拒绝,02-workspaces.md
+UI031,UI027,Drawer,统计口径与班次,RunMonitorViewModel,Operator,点击运行计数,有统计读取权,查看起止时间与分母,分列已完成未完成待复判,水位落后标明滞后,关闭回原计数,P06|P08,待复判未加到检测数,views/production.png
+UI032,UI001,Page,报警及恢复,IncidentViewModel,Operator|Maintenance,壳报警或设备告警,有对应站范围,选实例认领或查恢复条件,首发末发和责任人可追,缺读回保留未解除,返回来处保留报警排序,P06,新报警不抢当前实例,02-workspaces.md
+UI033,UI032,Dialog,确认报警已读,IncidentViewModel,Operator|Maintenance,实例确认已读,有该实例确认权,核风险和时间后确认,追加已读记录,状态变化要求重核,默认返回原报警行,P06,已读不清联锁,07-context-menus.md
+UI034,UI032,Drawer,出站动作对账,IncidentViewModel,Operator|Maintenance,告警或出站回执详情,有原动作与板位查询权,核原命令与上下游实物证据,受理与执行完成单列，仅实物确认才计出站,未知持续阻止重发,关闭回原实例保持待核,P06,重启后已确认只补账,views/handoff.png
+UI035,UI032,Step,故障恢复核对,IncidentViewModel,Operator|Maintenance,选故障点恢复申请,有相应授权和现场条件,核现场位置及未决命令,进入受控恢复并展示自检,证据不全转维护盘点,退出保留恢复阶段,P06,故障不能直接变Running,06-station-setup.md
+UI036,UI021,Dialog,工单收尾,OrderQueueViewModel,Operator,选工单核对关单,已有授权且进入收尾,核在制缓存返修与回执,回显未结清单或关单记录,未核实阻止结清,返回任务原行,P06,未回执订单不可静默完结,02-workspaces.md
+UI037,UI001,Page,产品台账,ProductCatalogViewModel,Programmer,工程首页或产品搜索,有对应客户授权,按产品工序变体选修订,加载精确版本及源资料,未知面别提示核对,返回列表保留当前筛选,P01,同名产品不跨客户误选,02-workspaces.md
+UI038,UI037,Drawer,产品修订及影响,ProductCatalogViewModel,Programmer,台账详情,有修订读权,比较版本和反向引用,展示程序库与订单影响,不完整引用列缺口,关闭回原版行,P01,查旧版不混入最新资料,02-workspaces.md
+UI039,UI037,Dialog,产品复制或停用,ProductCatalogViewModel,Programmer,台账明确选择单一动作,有相应变更权限,确认派生来源或停用范围,新草稿或受控停用记录,活跃依赖冲突阻断,取消回原产品,P01,复制不继承批准和现场绑定,02-workspaces.md
+UI040,UI037,Page,资料导入,ImportMappingViewModel,Programmer,修订中导入来源,可编辑目标及授权资料,核对来源解析器和文件清单,逐项显示已解析及待解决,解析错误指向文件和源行,返回产品保留草稿,P01,缺BOM不默认为等效料,02-workspaces.md
+UI041,UI040,Step,字段映射与方向,ImportMappingViewModel,Programmer,导入选择原始记录,有可识别字段,选单位零角底面方向和DNP,预览尺寸与对象差异,歧义项阻止应用,上一步保留解析结果,P01,镜像错向能在预览定位,02-workspaces.md
+UI042,UI041,Drawer,资料问题与补丁,ImportMappingViewModel,Programmer,问题清单定位源行,有问题键和基线,校对重号及冲突后预览补丁,记录原行与建议映射,未知值保持未解决,关闭回原筛选和滚动位置,P01,同号不同子板不合并,02-workspaces.md
+UI043,UI040,Dialog,应用导入,ImportMappingViewModel,Programmer,导入页应用,全部强制项已核对,确认新产品修订范围,回显草稿版对象数量及摘要,校验失败定位阻断项,取消回原预览,P01,已发布产品不被覆盖,04-usability-gates.md
+UI044,UI037,Page,配准与拼板,AlignmentViewModel,Programmer,修订中选板图配准,有图像几何与已知坐标域,显示模型名称，刚体选两个相异点，独立验点另列,展示留出残差及变换候选,按模型列点数、跨度、歧义或退化原因,返回修订保留未应用状态,P03,水平两点刚体可求解，留出点不参与拟合,views/authoring.png
+UI045,UI044,Drawer,锚点与候选消歧,AlignmentViewModel,Programmer,点选冲突标记,有原图和候选来源,复核位置形状或人工重标,标注采用及排除原因,均不适用保留待定,关闭回原锚点,P03,相近候选不自动选最高分,views/authoring.png
+UI046,UI044,Dialog,应用变换,AlignmentViewModel,Programmer,配准完成点应用,留出验证及方向检查有效,核对角点中心脚序和受影响对象,变换记入建程草稿,变换过期要求重拟合,取消回叠加图,P03,反面脚序错误无法确认,02-workspaces.md
+UI047,UI037,Page,快速建程,AuthoringWizardViewModel,Programmer,修订点快速建程,有可用资料或获准首件图,一键建程。已知封装生成候选；未知分组待办，处理一次批量复用,显示证据齐备需确认和无法生成项,缺图层列所需视角,返回修订不发布程序,P03,同一输入不重复生成。未知件回原待办，未经核准的库条目不跨产品生效,views/authoring.png
+UI048,UI047,Step,无CAD首件示教,AuthoringWizardViewModel,Programmer,选择无CAD路径,拥有首件图与对象来源,选同类候选并去重确认,形成位置草稿与未知料号,遮挡项转手工核查,返回候选分组保留已核项,P03,相同位置不生成两个对象,02-workspaces.md
+UI049,UI047,Drawer,候选与策略冲突,AuthoringWizardViewModel,Programmer,点击下一处未解决,有候选依据,看冲突或选择缺策略组代表件，转 UI053 提取候选,记录选定来源与待验证项,无唯一绑定仍阻断,回 UI047 原组和代表件，按目标清单核待办数,P03,缺失视角不可默认合格,05-inspection-editor.md
+UI050,UI047,Dialog,批量建程范围,AuthoringWizardViewModel,Programmer,多产品快速建程,有各产品作用域,核对继承及逐产品来源,生成独立草稿与失败报告,单项异常保留分项结果,关闭回批次进度,P03,某产品失败不改变其他审批,02-workspaces.md
+UI051,UI001,Page,库与模板,LibraryViewModel,Programmer,工程区库与模板,授权库及适用范围,按封装料号脚数等筛选,展示版本和适用域,离线标注封存或缺失,返回原工程对象,P02,原库离线可复现已封存版,02-workspaces.md
+UI052,UI051,Drawer,库引用与本地副本,LibraryViewModel,Programmer,选版本应用到草稿,有固定摘要且目标可编辑,明确选择引用或复制,预览绑定与继承差异,摘要缺失拒绝新引用,关闭回选定版本,P02|P03,复制后不随外库自动更新,02-workspaces.md
+UI053,UI051,Dialog,实例提取与升级影响,LibraryViewModel,Programmer,选提取或比较升级,已定来源和目标,核脚序差异与待回归对象,留存独立库候选和审核状态。回来源组后由 UI059 单独预览程序改动,局部偏移或例外待核,取消回原库条目,P02|P03,库未核准不能跨产品自动套用，提交不改变当前程序,02-workspaces.md
+UI054,UI051,Tab,字典与替代组,LibraryViewModel,Programmer,库中打开料号或缺陷定义,有指定字典修订,核对类别作用域及替代依据,展示对应版本与引用,重码或范围冲突单列,返回库筛选,P02,跨客户自定义码不覆盖机器码,02-workspaces.md
+UI055,UI037,Page,程序与发布,ReleaseViewModel,Programmer|QA,工程程序列表或质量待审批,有程序查看或独立审批权,选择精确修订核状态,列签名兼容性及启用站点,缺版本证据不显示可用,返回来源列表,P04,发布与启用分栏,02-workspaces.md
+UI056,UI055,Page,草稿编辑,RecipeEditorViewModel,Programmer,选草稿打开编辑器,具有当前修订编辑权,用完整键定位对象。就地添加、改参、打开相机与光源,回显对象树图层与未提交状态,对象被过滤时提示清除筛选,返回程序列表先处理脏项,P03,同位号跨子板不串改。紧凑布局原图、参数、试算同屏,views/program.png
+UI057,UI056,Drawer,几何与锚点,RecipeEditorViewModel,Programmer,画布编辑ROI,形状受支持且未锁定,调手柄或输入坐标确认意图,展示坐标域和变化预览,无逆映射禁用写入,Esc 只撤销当前未提交手柄预览，已确认草稿几何保留；回 UI056 的同一对象并恢复源帧、变换、选区、缩放、焦点和滚动锚点,P03|V09,拖出边界不悄悄截断,07-context-menus.md
+UI058,UI056,Dialog,子板复制与板内阵列,RecipeEditorViewModel,Programmer,选复制范围或阵列,已有目标映射及位号规则,核对特殊标记与各目标方向,产生选定范围的草稿差异,键重复或脚序冲突阻断,返回选区不应用,P03,复制子板不产生错误板内位号,02-workspaces.md
+UI059,UI056,Dialog,同型复制与批改预览,RecipeEditorViewModel,Programmer,多选或同型复制,有固定目标清单,比对可用排除例外及失效项,确认仅合入编辑缓冲，UI161 保存时提交一份批量补丁,目标变化要求重新核对,取消回原多选,P03,保留未选字段和局部例外,07-context-menus.md
+UI060,UI056,Tab,检查项与依赖,StrategyViewModel,Programmer,对象属性选择检测意图,可读目标及策略目录，缺图仅显示待补并停试算,查看依赖和唯一绑定，添加、编辑、复制、启停、移除或重绑,显示稳定检查键与有向依赖,缺父节点成环或重复绑定阻断,回对象树原行与原 CheckId，保留筛选、选区、焦点、帧组和滚动锚点,P03,无极性件无方向依据则阻断 D04，合法件重复添加聚焦同一项,views/dependencies.png
+UI061,UI060,Drawer,脚窗与辅助区,StrategyViewModel,Programmer,选节点的输入区域,有封装拓扑与定位依据,逐段核脚数和辅助区,展示实际窗口和关联对象,拓扑不匹配逐段定位,关闭回原节点,P03,末段脚间数按实际拓扑校验,05-inspection-editor.md
+UI062,UI060,Drawer,参数与继承,ParameterEditorViewModel,Programmer,选节点参数或查来源,有参数模式和适用域,逐层核对单位来源依赖并编辑,显示有效值、局部覆盖和最新一代临时结果,越界或单位缺失定位字段,回原检查节点，保留草稿值及差异标记；试算资格只在当前参数和代次对应后恢复,P03,多选混合值未编辑不改写，旧回执不改变新结果或焦点,views/program.png
+UI063,UI062,Dialog,恢复继承与建议采纳,ParameterEditorViewModel,Programmer,选恢复继承或采纳建议,适用域与样本依据齐全,逐项比较原值建议及反例,生成草稿变更和复验清单,证据过期撤回确认,取消回原字段,P03,增大搜索余量显示邻脚误定位,05-inspection-editor.md
+UI064,UI060,Drawer,预处理与证据链,StrategyViewModel,Programmer,选处理节点预览,可读输入槽与掩膜,对照原图处理图和数值分布,逐节点展示有效域与参数,缺通道列出阻断依赖,关闭回原节点,P03,只切换显示通道不改算法输入,05-inspection-editor.md
+UI065,UI056,Tab,覆盖与FOV计划,CoverageViewModel,Programmer,编辑器覆盖页,有已验几何和板域,检查停点顺序、锁定点、槽、覆盖与关键路径,显示覆盖空洞和受影响对象,漏点、冲突或越界回 UI175 定位，保留原方案,返回编辑器保留选区,P03,拼接外观完整不代替实测覆盖,05-inspection-editor.md
+UI066,UI065,Dialog,遮罩与叉板复核,CoverageViewModel,Programmer,点击排除区或叉板标识,有对象范围和证据,核对理由责任时效与面积差异,列出风险及待审依据,证据缺失不得免检,返回原板域保留警示,P03,缺件不得推定叉板,05-inspection-editor.md
+UI067,UI055,Page,回放验证,ReplayCompareViewModel,Programmer|QA,选修订对照验证,已授权测试包与版本,对齐基线和候选证据,固定来源且两次回放键独立,缺原始证据标不可验证,返回程序原修订,P04,关键漏检单独暴露且阻止通过,views/validation.png
+UI068,UI067,Step,离线试跑范围,ReplayCompareViewModel,Programmer,编辑器局部试跑或回放范围,有指定草稿和回放输入,选择窗口到整板或锁定集,展示输入摘要及实际覆盖,缺槽只列缺口无实机动作,返回对应对照记录,P04,小范围成功不等于正式验证通过,05-inspection-editor.md
+UI069,UI067,Drawer,差异与误判排查,ReplayCompareViewModel,Programmer|QA,回放差异行或从检查行打开临界样本,有权查看同源证据，临界比较限可比测值,核原帧定位参数与规则,展示差异和耗时明细,无法配准保持分开查看,关闭回原差异筛选,P04,切换对象时旧图不得覆盖,views/validation.png
+UI070,UI055,Dialog,送审与独立审批,ReleaseViewModel,Programmer|QA,程序详情选送审或审签,有完整验证包且职责隔离,核风险影响及签名范围,记录对应审批事件或驳回理由,证据变化要求重新验证,取消回程序详情,P04,自己提交的版本不能自批,02-workspaces.md
+UI071,UI055,Dialog,发布撤销与版本回退,ReleaseViewModel,Programmer|QA,程序管理选择一项版本动作,另具该动作权限及所需签署,核对目标精确版和影响站轨,登记发布状态与待处理站点,在制有风险时转受控处理,返回版本列表不直接切机,P04,无法核证的旧版不获启用,02-workspaces.md
+UI072,UI001,Page,复判来源与队列,ReviewQueueViewModel,Reviewer,复判工位首页,有来源站及任务范围,切换在线离线包或历史,展示来源积压与最早等待时间,断流标未知并可重连,返回来源选择保留过滤,P07|V08,新任务不抢焦点,views/review.png
+UI073,UI072,Page,本板占用与实体核对,ReviewItemViewModel,Reviewer,在线认领确认成功后进入,持有原站本板有效票,核对本板占用范围与实体,显示占用人及租约有效期,冲突列出当前占用状态,离开先处理草稿和票,P07|V08,两台客户端不能同时有效认领,views/review.png
+UI074,UI073,Drawer,租约到期与草稿恢复,ReviewItemViewModel,Reviewer,到期提示或重新进入,本人可见合法暂存内容,重核原站版本后申请新票,可比对本人草稿再继续,被他人处理则转冲突,返回队列不提交旧票,P07|V08,旧租约不能写回,03-interactions.md
+UI075,UI073,Tab,复判证据,EvidenceViewModel,Reviewer,认领后选缺陷,有对应证据权限,联动原图参考图和CAD,展示完整来源链和有效性,无有效变换仅独立浏览,返回本板缺陷行,P07|V09,连续换项不串图,views/review.png
+UI076,UI075,Drawer,高度网格与剖面,EvidenceViewModel,Reviewer|QA|Programmer,获准证据页切高度,有高度源及坐标字典,核读剖面原值和倍率,展示掩膜及缺测区,缺标度只显原生码,关闭回原证据位置,P04|P07|P08|V09,空洞不能插值成有效计量,views/height.png
+UI077,UI075,Drawer,证据标注,EvidenceViewModel,Reviewer,复判证据添加标注,票有效且可标注,核对位置和缺陷代码,另存标注引用,证据撤权禁保存,返回证据不改原图,P07|V09,标注不覆盖机器原判,02-workspaces.md
+UI078,UI073,Tab,逐项处置,DispositionViewModel,Reviewer,本板右侧处置区,有权查看本运行，仅有效票或已验包授权的未锁项能编辑,选择本票处置草稿或包内候选,显示待核集合及候选来源,QA锁仅查移交要求禁止记草稿,返回当前缺陷不提交,P07,首次进入不预选接受,views/review.png
+UI079,UI078,Dialog,同类批量处置,DispositionViewModel,Reviewer,选择同板同类处置,限同一原站运行及在线有效票内已读同规则低风险显式对象集,核对排除和原因,仅更新本板草稿,跨运行异风险锁定或缺证项排除且离线禁用,取消回选区,P07,只保留合规且明确选中的对象,07-context-menus.md
+UI080,UI078,Dialog,整板核对与提交,DispositionViewModel,Reviewer,打开整板核对,有本运行查看权可开，提交须在线有效票且本票必判已核齐无待移交锁项,核对草稿与锁项，获准在线移交或明确确认本票一次ReviewBatch,移交后废旧票重核范围，提交显示原站回执，离线仅核候选,移交未明或版本变化禁提交，任一冲突整批拒绝,返回不提交，已发按原命令查证,P07|V08,未处理锁项可查看不可提交且离线无移交与提交,views/confirm.png
+UI081,UI072,Page,离线包,OfflineReviewViewModel,Reviewer,来源选择离线包,有包访问授权,核来源签名基版内容与期限,仅在已验授权内记候选和打开本包核对,校验失败隔离且禁止在线提交与移交,返回来源保留尚未回传标识,P07|V08,离线候选不改变生产处置,02-workspaces.md
+UI082,UI081,Dialog,包导出与回传核对,OfflineReviewViewModel,Reviewer,选择已授权包及传输方向,具备传输和证据权限，仅原站核权获新票后才能提交,核对受众范围和版本清单,显示摘要或逐项导入结果,过期隔离冲突转仲裁,关闭回包详情保留进度,P07|V08,离线客户端不提交，同包导入不重复落账,02-workspaces.md
+UI083,UI072,Tab,历史只读,TraceViewModel,Reviewer,来源选择历史记录,有历史范围,按原站原运行定位,只读展示证据及处置链,缺图说明归档和权限,返回复判来源不占票,P08,历史图没有提交入口,07-context-menus.md
+UI084,UI072,Page,维修任务,RepairViewModel,Reviewer,复判区维修任务,已明确授予维修相关动作,扫描实物核缺陷与工艺,展示原运行与待修部位,实体不符阻断录入,返回任务列表不改状态,P07,仅有复判权限不能登记已维修,02-workspaces.md
+UI085,UI084,Drawer,维修记录及重测,RepairViewModel,Reviewer,授权维修任务点记录,维修登记和重测申请分别核权,核措施料批证据后按当前动作单独提交,分列维修回执及新旧运行关联,原站尚未受理重测则无新运行,关闭回原任务,P07|P06,已维修不自动改原NG,02-workspaces.md
+UI086,UI001,Page,质量异常待办,SpcViewModel,QA,质量首页或待办通知,有对应质量范围,选择异常调查或审批任务,显示优先级来源及待核依据,旧通知失效刷新任务,返回待办保留筛选,P08,超权审批通知不泄漏对象,02-workspaces.md
+UI087,UI086,Page,处置仲裁与离线冲突,DispositionViewModel,QA,待办选择争议或QA锁,独立仲裁权且写入前须获原站当前授权及有效新票,核对授权移交范围与版本证据理由,由原站追加裁决事件并重算全板,旧票或冲突不得覆盖原决定,返回待办保持未决,P07,过期候选不覆盖当前结论,02-workspaces.md
+UI088,UI086,Dialog,纠正与独立漏检事件,DispositionViewModel,QA,待办或历史记录转纠正,更正须原站授权重开及新票，漏检须独立质量授权,核原事件版本和更正依据或独立漏检证据,更正沿同一ReviewBatch，漏检仅追加质量事件,无原始依据转补证,取消回来源不改历史,P07|P08,漏检不伪造机器Finding,02-workspaces.md
+UI089,UI086,Drawer,质量冻结与涉险范围,SpcViewModel,QA,异常详情或失效版本,有对应范围质量授权,核受影响站点批次及在制,显示冻结依据与处置进度,受影响范围不明转追查,关闭回异常保留冻结,P08|P06,已出站实物有追查入口,06-station-setup.md
+UI090,UI001,Page,质量查询,QualityFilterViewModel,QA,质量区查询,有跨站数据授权,选范围时区和统计层级查询,获取同一水位的质量切片,水位缺口标记不完整,返回查询保留筛选,P08,编辑条件未刷新不改旧图,views/quality.png
+UI091,UI090,Drawer,高级筛选与共享,QualityFilterViewModel,QA,查询展开高级条件,有条件保存或分享权限,核算法版重测口径及接收范围,记录查询定义与可见域,接收人无权限时拒绝查询,关闭回原条件,P08,未授权者不能借共享查看数据,02-workspaces.md
+UI092,UI090,Tab,缺陷分布,DefectBreakdownViewModel,QA,选择分布视图,已获同一快照,按类别和统计单位切图,标明分母去重及缺失,不同几何版本拆开展示,返回查询保留水位,P08,未决与独立逃逸分栏,views/quality.png
+UI093,UI092,Drawer,样本明细与板图,DefectBreakdownViewModel,QA,点柱条热区或图表样本,有该切片明细授权,查看构成记录并定位原运行,明细与图表同源,水位失效要求重新查询,关闭回原图表元素,P08,汇总与去重明细计数一致,07-context-menus.md
+UI094,UI090,Tab,SPC控制图,SpcViewModel,QA,查询选择SPC,有测量定义单位和基线,选异常点看规则与样组,分别显示控制限与规格限,缺样留空不补零,返回查询条件,P08,超控制限不自动改机器判定,views/quality.png
+UI095,UI094,Drawer,调查与复证,SpcViewModel,QA,选异常点打开调查单,有责任和质量授权,关联批次措施及复证,保留调查阶段与负责人,缺复证不得闭环,关闭回原异常点,P08,调查不写回程序阈值,02-workspaces.md
+UI096,UI090,Page,追溯,TraceViewModel,QA,质量区追溯或样本下钻,有相应运行读取权,按板码工单或运行筛选,展开所有过站及重测链,同码多站要求选择来源,返回来处恢复筛选与滚动,P08,重测不覆盖旧运行,02-workspaces.md
+UI097,UI096,Drawer,运行证据与版本,TraceViewModel,QA|Reviewer|Programmer,双击获权的 NG 行或按运行键查当时证据,仅限明确授权的历史范围,核验当时程序、标定及处置事件，工程师可按来源转 UI056 新建副本,显示当次证据与版本链,已退役显示审计索引,返回原运行与对象,P08,现版证据不替代历史缺图,02-workspaces.md
+UI098,UI090,Page,报表预览,ReportViewModel,QA,质量区报表,有选定快照和报表范围,预览层级时区分母及脱敏清单,展示同一口径的预计行数,缺数据列缺口与来源水位,返回质量查询保持口径,P08,原图不默认导出,02-workspaces.md
+UI099,UI098,Dialog,导出核对与任务进度,ReportViewModel,QA,报表点导出,已获独立导出许可,核准范围后发起后台任务,回显行数摘要及审计编号,失败保留关联号和终态,关闭保留作业取消须另申请,P08,取消未完成作业不显示成功,02-workspaces.md
+UI100,UI001,Page,数据集,DatasetViewModel,Programmer,模型区数据集,有机器学习与来源授权,按来源批次域筛样本,展示缺标签冲突及分组,撤销授权冻结新用途,返回列表保留筛选,V06,非授权产品不入样本预览,02-workspaces.md
+UI101,UI100,Drawer,重复样本与切分泄漏,DatasetViewModel,Programmer,问题列表开交叉组,具备该组访问范围,对照实体板与相邻裁片,显示需重分组样本,未解决不能冻结,关闭回原组,V06,同板跨集合必暴露,02-workspaces.md
+UI102,UI100,Dialog,冻结数据修订,DatasetViewModel,Programmer,数据集点冻结,授权及切分已核验,确认分组和标签修订,生成固定清单和修订键,争议未结退回问题列表,取消回数据集,V06,冻结后改标签生成新修订,02-workspaces.md
+UI103,UI100,Page,标注任务,LabelViewModel,Programmer,样本任务打开标注,有对应任务及标注权限,选任务类型核可见区后标注,独立提交标注修订,冲突转独立复核,返回队列先处理未提交项,V06,盲标不显示预测和前人意见,02-workspaces.md
+UI104,UI103,Drawer,标签差异仲裁,LabelViewModel,QA,质量待办打开标注差异,已获独立仲裁权且初标完成,对照版本与定义记录裁决,保留理由和历史,初标未结束不公开分歧,关闭回待办保留未决,V06,预测分数不能自动当真值,02-workspaces.md
+UI105,UI100,Page,训练配置,TrainingViewModel,Programmer,训练区选冻结修订,另具训练权及资源许可,核输入类别算力和可恢复能力,创建训练任务并显示任务键,环境不兼容列缺项,返回数据集不自动开跑,V07,未冻结版本无法提交,02-workspaces.md
+UI106,UI105,Drawer,训练进度与恢复,TrainingViewModel,Programmer,训练任务详情,有对应作业访问权,查看曲线检查点及退出原因,展示后端确认的实际状态,不支持暂停恢复时明确禁用,关闭不取消任务,V07,中断的检查点不标已注册,02-workspaces.md
+UI107,UI100,Page,模型评估,EvaluationViewModel,Programmer|QA,模型区或质量待办选候选,有评估权与指定样本范围,固定切分比较候选和基线,展示分项风险资源与置信区间,切分不一致拒比较,返回来源保留模型版,V07,总准确率不遮蔽少锡误放,views/models.png
+UI108,UI107,Drawer,错分类样本与盲测,EvaluationViewModel,Programmer|QA,选矩阵单元格,有对应明细及盲测开封许可,追到该格样本与来源域,展示分母标签版及错误方向,未获开封权限不展示盲样,关闭回原单元格,V07|V06,误放数与错分总数可区分,views/models.png
+UI109,UI100,Page,模型注册与部署,DeploymentViewModel,Programmer|QA,模型区版本或审批待办,有操作权限且独立审批,核制品及适用程序设备,显示签署状态和预热结果,包摘要不符禁止部署,返回版本列表,V07|P04,注册完成不等于投产,02-workspaces.md
+UI110,UI109,Tab,影子与灰度,DeploymentViewModel,Programmer|QA,部署详情验证范围,有受控试验授权,核定适用站轨和对比清单,分列当前实判与观察结果,预热失败冻结扩展,返回模型修订,V07|P04,影子不改实判,02-workspaces.md
+UI111,UI109,Drawer,漂移与回退核对,DeploymentViewModel,Programmer|QA,版本风险提示或回退评估,有基线和可追溯样本,对照域变化和整套回退点,记录评估任务或受控回退申请,无兼容版本转停用与隔离,关闭回风险版本,V07|P04,不单独更换权重,02-workspaces.md
+UI112,UI001,Page,设备概况,EquipmentViewModel,Maintenance|Operator,设备区或换型阻断链接,具有相应站轨读权,选择实物或共享组,操作员仅看身份生效版实读及阻断摘要，维护员另按权对照草稿,未收到值显示来源与时间,返回来处保留设备键,P06,同一共享设备的多个用途指向同一实物绑定,views/hardware.png
+UI113,UI112,Drawer,维护会话,ServiceViewModel,Maintenance,设备概况申请维护,有维护查看权可查缺项，申请须空线检修许可和全部现场条件有效,核查工装在制及共享占用再申请会话,列出服务范围和控制代次,未清项阻断动作,关闭回概况不自动释放未核占用,P06,暂停状态不能代替空线许可,06-station-setup.md
+UI114,UI112,Tab,绑定与接口,EquipmentViewModel,Maintenance,设备树连接节点,有配置作用域,比对序号固件端点与能力,保存绑定草稿,端口占用或身份不符禁试采,返回设备树保留阻断项,P06,换序号不沿用原标定,views/hardware.png
+UI115,UI112,Tab,二维相机,EquipmentViewModel,Maintenance,相机节点成像,机型能力可读,按实读能力编辑格式、尺寸、裁切、曝光和增益,并列能力、候选、实读、步长和受影响槽与标定,未知能力、越界、错单位或非法步进定位原字段,返回相机节点不下发,P06,切换两种实际分辨率并复核行跨度，不以 1200 万为硬限制,views/hardware.png
+UI116,UI112,Tab,采集与触发,EquipmentViewModel,Maintenance,采集节点序列,有明确设备及触发源,核对时序槽和锁存,显示预期序列及同步风险,错代次或时钟不可比拒验证,返回设备树保留草稿,P06,软触发不证明硬触发达标,06-station-setup.md
+UI117,UI112,Tab,三维数据源,EquipmentViewModel,Maintenance,选择3D节点,已有已核数据字典,绑定单相机、多方向投影组，核原始图案序列和相机同步，HALCON 重建,展示当前唯一输入契约,未知单位无计量资格,返回设备树,P06,码值零不默认视为空洞,06-station-setup.md
+UI118,UI117,Drawer,重建条件,EquipmentViewModel,Maintenance,数据源查看重建参数,支持字段及版本明确,对照标定加载与标准件响应,记录受控候选及重验要求,加载失败禁用旧对象,关闭回三维数据源,P06,改置信参数不能跳过复验,06-station-setup.md
+UI119,UI112,Tab,投影器同步,EquipmentViewModel,Maintenance,设备树投影节点,支持投影且身份匹配,对照图案方向时序与温控,显示加载摘要及实际反馈,错方向缺相位阻断验证,返回投影器节点,P06,帧总数相同错序仍拒绝,06-station-setup.md
+UI120,UI112,Tab,光源控制器,EquipmentViewModel,Maintenance,设备树照明节点,控制器绑定和接线版本已知,核方向颜色端子与互斥组,展示原生单位及共享负载,设备争用指明实际持有方,返回设备树不改变输出,P06,两页并开不得强抢串口,06-station-setup.md
+UI121,UI120,Page,光源场景草稿,EquipmentViewModel,Maintenance,照明场景选基线,按范围查看场景，编辑另需场景配置权,编辑通道强度脉宽和同步窗,仅保存场景候选及差异,整组负载超限时仅可查看预检缺口,返回控制器先处理草稿,P06,拖滑块不开灯,views/lighting.png
+UI122,UI121,Dialog,单次试采预检,ServiceViewModel,Maintenance,场景或诊断页选申请单次试采,查看预检需维护查看权。确认时核试采权、维护会话、共享占用和现场联锁,核对样件、曝光计划和恢复目标，点“确认试采”申请一次,显示预检结果，发送后转入采样进度,缺许可或共享占用变化时禁用确认，定位阻断行,确认前取消无输出，已发后只查进度,P06,缺许可可看预检无设备动作，双击仅受理一次,views/lighting.png
+UI123,UI122,Drawer,采样进度与输出核证,ServiceViewModel,Maintenance,试采已发或待核命令查证,有当前范围查证权及原命令键,仅查试验键及分步回执和安全终止证据,分列采集完整性和现场恢复状态,恢复不明阻断共享资源并转对账,关闭只停止等待不可再触发,P06,试验键尚未返回也可按原命令查证且不重发,06-station-setup.md
+UI124,UI121,Tab,调光对照与报告,EquipmentViewModel,Maintenance,光源场景选择基线和本次采样,有权核对样件及原采样键，差分另需同域有效配准,核原帧与V01采样质量并按权保存报告,另存比较报告和无效项,配准失败禁用差分,返回场景保留采样键,P06,旧B不顶替新采样且无回放判定差异命令,views/lighting.png
+UI125,UI112,Tab,运动轴与坐标,EquipmentViewModel,Maintenance,设备树运动节点,有轴及基准资料,核对原点比例限位与实位,显示位置可信度和坐标影响,无可信原点禁绝对动作,返回设备树不移动,P06,编辑表格无轴动作,06-station-setup.md
+UI126,UI112,Tab,轨道输送与夹持,EquipmentViewModel,Maintenance,设备树轨道节点,有对应轨道及工装资料,选择左进右出或右进左出，核固定边、原点、板宽、传感器、夹持与实物方向,展示目标与实测差异,在制或反馈矛盾阻调宽,返回轨道节点,P06,共享区占用或板位不明不可调宽,06-station-setup.md
+UI127,UI112,Tab,运动控制卡与信号映射,EquipmentViewModel,Maintenance,控制卡能力和站点映射,已签点表与信号来源可查,按实际控制卡列轴、I/O、触发与反馈映射,读回硬件能力、连接代次和信号来源,无厂家型号时显示待核字段，不允许伪造点位,返回控制节点,P06,安全点无强制置位入口,06-station-setup.md
+UI128,UI112,Tab,扫码绑定,EquipmentViewModel,Maintenance,设备树读头,解析规则与来源已核,实验区核码制和位置映射,显示脱敏片段和规范化结果,错轨重码或无读单列,返回设备树不建到板,P06,扫码尾随回车不激活动作,06-station-setup.md
+UI129,UI112,Tab,上下游与缓存,EquipmentViewModel,Maintenance,设备树线体及Buffer,有协议与槽位来源,查看身份握手及实物占用,列原过站和目标过站证据,DD不明或迁移未验禁交接,返回设备树不清信号,P06,同秒多板不得猜测来源,06-station-setup.md
+UI130,UI112,Dialog,独立检修动作,ServiceViewModel,Maintenance,对应设备明确选单个试动回零或调宽,厂家许可现场互锁及会话有效,核该次实物范围后申请一次,显示唯一命令键及核证进度,状态变化立即拒绝,取消回原节点不发设备请求,P06,试采不暗含轴移动,06-station-setup.md
+UI131,UI112,Drawer,配置差异与独立审签,EquipmentViewModel,Maintenance,配置草稿查看差异或设备概况待我审签,按范围查阅，独立审签另授且与发起人不同，签前核基线证据和实物,申请人送审，设备责任人核只读候选后批准或驳回,留存签署对象摘要及理由不自动启用,候选或设备变化作废旧确认，缺审签契约禁写,关闭回原草稿或待审列表,P06|I01,换岗不能自签且变更后旧签名不可用,06-station-setup.md
+UI132,UI131,Dialog,设备配置启用,EquipmentViewModel,Maintenance,已签配置申请启用,有启用权且签署覆盖精确配置，实物及许可在安全边界重验通过,核实生效范围和回退条件,分设备显示实际写入与读回,部分成功或恢复未核证转待核并阻断受影响资源,返回差异页保留待核,P06,软件事务不能假定设备已回滚,06-station-setup.md
+UI133,UI112,Page,设备恢复与实物盘点,ServiceViewModel,Maintenance,设备故障或待核跳转,有对应现场恢复权限,查原命令及新会话实读,展示已成未成与未知项,未核证保持阻断,返回告警保留核对阶段,P06,掉电后不自动回零,06-station-setup.md
+UI134,UI112,Page,标定维护,CalibrationViewModel,Maintenance,设备区标定向导,有受控维护许可,核标准件证书方法与配置,新建标定草稿,证书过期禁止有效测量,返回设备保留版本引用,P06|V02,改设备身份重核适用域,views/maintenance.png
+UI135,UI134,Step,标定采样与拟合,CalibrationViewModel,Maintenance,标定向导采样,获准采集计划及独立留出点,关联受控采样并查看拟合,记录测量及残差范围,缺覆盖退回补采,返回标准件页不删除试验,P06|V02,留出点独立于拟合点,06-station-setup.md
+UI136,UI134,Step,留出验证与报告,CalibrationViewModel,Maintenance|QA,标定验证或质量待办,按权查看证据，审签另核权限和独立性,核异常网格及可追溯残差,形成报告与批准或拒绝记录,超限保留失败报告,返回标定或待办不启用,P06|V02,总误差小但边缘超限仍拒绝,views/maintenance.png
+UI137,UI134,Dialog,标定启用与适用域,CalibrationViewModel,Maintenance,已批标定启用,授权及实际设备匹配,核对适用配置和受影响程序,记录当前唯一有效版本,越域阻断并转质量追查,返回标定列表不自动复机,P06|V02,已失效旧版不能自动恢复,06-station-setup.md
+UI138,UI112,Page,诊断与保养,ServiceViewModel,Maintenance,设备区服务,有维护作用域,查看漂移周期和保养工单,记录完成依据与重验需求,缺复证保留待办,返回设备概况,I06|P06,清洁后需核验漂移,02-workspaces.md
+UI139,UI138,Dialog,有界重复采样,ServiceViewModel,Maintenance,诊断选择获准采样计划,具备明确次数时限容量和许可,核对自动终止与脱敏策略,分次记录实际样本及终止原因,条件失效阻止后续触发,关闭不伪造已终止结果,P06,剩余容量不足不得继续,02-workspaces.md
+UI140,UI001,Page,账户与权限,AccessViewModel,Admin,管理首页或系统权限,具备对应管理范围,选主体组角色与作用域,显示继承拒绝和有效期,身份源失联只读可信摘要,返回系统区保留主体,I01,Admin无默认影像导出权,06-station-setup.md
+UI141,UI140,Drawer,授权生效预览,AccessViewModel,Admin,权限矩阵选动作,有主体及站点授权管理权,对比授权前后和冲突来源,显示受影响会话及禁止项,范围不明阻断变更,关闭回主体矩阵,I01,显式拒绝优先于角色并集,06-station-setup.md
+UI142,UI140,Dialog,授权变更审签,AccessViewModel,Admin,变更申请或独立复核,审核者与申请者分离,核理由范围和有效期,留存审计及生效版本,主体或基线过期拒绝,返回矩阵不保留旧确认,I01,换岗不能自批,06-station-setup.md
+UI143,UI001,Page,系统配置,SettingsViewModel,Admin,管理首页站点配置,已授权站点范围,选择配置域与当前版本,展示生效方式和差异,未验证配置只读,返回原站点保留筛选,I06,切站清除旧确认,02-workspaces.md
+UI144,UI143,Tab,站点与连接,SettingsViewModel,Admin,系统区连接,配置作用域和连接资料已核,核终端角色端点及凭据引用,展示非生产探针结果,不能排除副作用时拒绝测试,返回配置页不写设备,I06|P09,测试连接不发生产消息,02-workspaces.md
+UI145,UI143,Tab,存储与保留,SettingsViewModel,Admin|QA,配置存储或质量策略待办,站点授权与独立批准按动作分离,管理员配置存储和自动备份，质量岗仅审保留策略与影响,展示候选政策与待批准范围,涉及受保护证据阻断,返回来源不清理证据,I06,管理员不可代替质量批准，质量岗不可改备份目标,02-workspaces.md
+UI146,UI143,Tab,能力与签名信任,SettingsViewModel,Admin,系统配置制品与能力,具备信任配置权限,核适用机型及签名范围,显示兼容与撤销状态,未签或不匹配保持停用,返回配置不下发设备,I06,新机型未验不开放动作,06-station-setup.md
+UI147,UI001,Page,显示与个性化,SettingsViewModel,Operator|Programmer|Reviewer|QA|Maintenance|Admin,头像偏好或系统个性化,本人设置范围；运行中语言不变,当前语言只读；预览主题、字号和布局,保存本人布局与显示偏好,字体或布局失效可恢复默认,返回原页保留任务选择,U01,跨屏缩放不遮住主动作,01-system.md
+UI148,UI147,Drawer,快捷键与输入范围,SettingsViewModel,Operator|Programmer|Reviewer|QA|Maintenance|Admin,偏好打开键位,有可配置命令,检查焦点范围与组合冲突,保存本人键位方案,保留键或扫码冲突拒绝,取消回原方案,U01,换用户撤销旧绑定,03-interactions.md
+UI149,UI147,Dialog,恢复默认布局,SettingsViewModel,Operator|Programmer|Reviewer|QA|Maintenance|Admin,布局菜单恢复默认,当前用户有布局设置,核对受影响窗口,重置布局及不可见浮窗,无有效屏幕回主窗安全范围,取消保留原布局,U01,拔除副屏后可找回独立图窗,01-system.md
+UI150,UI001,Page,运维与互联,OperationsViewModel,Admin|Maintenance,系统区运维,具有对应健康查看权限,按范围、真实尺寸、曝光和硬件版本筛选，核超时和积压,列出范围、样本数、实测状态、最后时间和原始慢例,断线保留最后已知状态,返回来处保留目标服务,I06,单曝、多曝、三维、单头、双头及整板分开，未测不代填,views/performance.png
+UI151,UI150,Drawer,诊断包与脱敏核对,OperationsViewModel,Admin|Maintenance,运维或服务页生成诊断包,有相应诊断与导出许可,核时间范围文件及脱敏预览,留存包摘要及签收信息,无权图像从清单排除,取消回来源不导出,I06,无明文凭据或未授权客户图,02-workspaces.md
+UI152,UI150,Tab,互联请求与回执,OperationsViewModel,Admin|Maintenance,互联按业务键查单,有对应接口权限,比对请求受理与业务回执,显示积压死信及补核历史,结果未知先查单,返回运维保留水位,P09,传输成功不等于业务成功,02-workspaces.md
+UI153,UI152,Dialog,未决投递核对,OperationsViewModel,Admin|Maintenance,选异常记录查看处理依据,另具投递处理权且协议支持,核查外部事实后按策略申请处理,留存处理和回执状态,非幂等未知禁止重发,返回原记录不改变顺序,P09,未决前序不被后续越过,03-interactions.md
+UI154,UI150,Page,备份与恢复核对,OperationsViewModel,Maintenance,运维选择备份恢复,备份、隔离还原、现场覆盖分别核权和维护窗口,核清单恢复范围与实物水位,显示隔离验证及差异记录,缺失新增事实保持阻断,返回运维保留核对进度,I06,恢复副本不重放设备命令,02-workspaces.md
+UI155,UI150,Page,部署兼容与软件回退,OperationsViewModel,Admin,运维查看版本清单,获准部署范围及安全窗口,核验依赖签名兼容和旧槽,记录预检与受控部署结果,新旧服务争用设备时阻断,返回运维不启动生产,I06,软件回退不隐式回滚运行事实,02-workspaces.md
+UI156,UI150,Drawer,审计查询,OperationsViewModel,Admin|QA,运维审计或授权详情,有指定范围审计查看权,按主体对象结果和关联号查阅,展示授权内的时间及变更摘要,受限字段遮蔽并说明,关闭回来源及筛选,I01|I06,无清除审计按钮,02-workspaces.md
+UI157,UI150,Dialog,远程协助范围,OperationsViewModel,Maintenance,现场服务诊断需协助时,仅在站点批准且现场人员开启,核期限范围和脱敏条件,记录启止及授权审计,到期或撤销终止访问,关闭显示当前真实协助状态,I06,未经现场开启无法建立会话,02-workspaces.md
+UI158,UI001,Drawer,显示列与排序偏好,ShellViewModel,Operator|Programmer|Reviewer|QA|Maintenance|Admin,通用列表表头选择显示列,已授权可见列集合,核对当前工位和列表后保存,更新个人列布局,损坏布局可恢复默认,取消回表头不改业务筛选,U01,隐藏列不能隐藏固定风险提示,07-context-menus.md
+UI159,UI018,Drawer,图层通道与联动,ShellViewModel,Operator|Programmer|Reviewer|QA|Maintenance|Admin,图像检查器图层与联动,有授权图层及同域映射,选择可见层或跟随目标,仅更新本地显示关系,映射失效解除联动并说明,关闭回原图保留合法偏好,U01|V09,关闭叠加不改变应检列表,07-context-menus.md
+UI160,UI056,Drawer,查找附近对象,RecipeEditorViewModel,Programmer,编程画布空白处查找,存在当前画布范围,高亮并定位候选对象,只切换选择,无对象保留原选择,关闭回画布原焦点,U01,空白处不能借旧选区写入,07-context-menus.md
+UI161,UI056,Drawer,变更记录与影响,RecipeEditorViewModel,Programmer,编辑器变更列表,有草稿版本和对象键,核对增删、启停、下游、共用窗口、批量差异，确认保存一次,显示受影响对象与保存回执,保存冲突回版本核对,回原对象、焦点与视口状态；保存提交与查看影响分离,P03,只读查看影响不产生事件,07-context-menus.md
+UI162,UI161,Dialog,撤销与重做核对,RecipeEditorViewModel,Programmer,选择可撤销或可重做的草稿事件,事件和目标版本仍有效,核对受影响范围后申请变更,显示新增事件及待验证项,新版冲突需重新预览,取消回原事件,P03,已发布版本不受影响,07-context-menus.md
+UI163,UI060,Drawer,添加检测项或窗口,StrategyViewModel,Programmer,从元件添加项，或从已有检查增加取证窗口,草稿可编辑且目标唯一,新增意图先查重，已有项加窗先选用途和引用方式,在原图展示候选、继承及首轮试算,重复定位已有行，缺图保留待补状态,Esc 取消未确认候选，回原元件或检查行；保留选择集、帧组、变换、视点、筛选和滚动锚点,P03,开启选择器不写入程序,07-context-menus.md
+UI164,UI072,Drawer,队列详情,ReviewQueueViewModel,Reviewer,待领队列查看详情,有队列读权限,核来源站运行和占用状态,显示可认领范围,原站断流显示上次水位,关闭回原队列行,V08,仅查看不占用票,07-context-menus.md
+UI165,UI072,Dialog,在线认领确认,ReviewItemViewModel,Reviewer,待领队列选择认领,候选与原站版本有效,核码后提交唯一认领请求,获得有效票进入本板,竞争失败标占用且不打开处置,取消回原队列不持票,V08,重复点击只申请一次,07-context-menus.md
+UI166,UI078,Menu,选择处置子菜单,DispositionViewModel,Reviewer,正在复判的原图菜单展开处置,只允许有效票或已验离线包内获准的未锁项,选一个合法的处置草稿值,当前项未提交选择更新,锁项仅显示锁因及移交要求不许选择,Esc退回上级菜单,U01,父项无默认接受动作,07-context-menus.md
+UI167,UI075,Drawer,依据与关联证据,EvidenceViewModel,Reviewer|QA|Programmer,复判或历史证据打开依据,可读取原运行的证据键,核对当时输入量值规则和来源,展示原判解释与关联图,缺证据只可追溯缺口,关闭回原项保留查看范围,P04|P05|P07|P08,历史查询不重新执行检测,07-context-menus.md
+UI168,UI027,Drawer,在制板位,RunMonitorViewModel,Operator,生产板行查看位置,有对应过站范围,核实当前轨道夹持与最近传感器,展示位置及读回时刻,位置不明链接动作对账,关闭回原过站行,P06,查询不触发送板,07-context-menus.md
+UI169,UI094,Drawer,规格限与控制限来源,SpcViewModel,QA,控制图点查看限值来源,有同一统计水位,查看受控基线与产品规则版,分列限值用途和量纲,来源失效要求刷新,关闭回原样本点,P08,页面无法直接修改生产规格,07-context-menus.md
+UI170,UI032,Drawer,告警实例详情,IncidentViewModel,Operator|Maintenance,单条告警查看详情,有唯一告警实例键,先看哪块板、哪一面、发生什么、谁处理，再展开时间线,展示首发、末发、关联运行、未解除原因和当前允许的下一步,汇总先选实例。断流标最后时间和待核，不允许离线确认,回原实例与筛选，原项已解除则保留关闭摘要，不跳下一项,P06,首发不被重复告警覆盖。仅查看不已读，已读不复位或放行,07-context-menus.md
+UI171,UI001,Page,启动自检与设备状态,EquipmentViewModel,Operator|Programmer|Reviewer|QA|Maintenance|Admin|Guest,在线启动先显示本页，未登录只看脱敏状态,受信终端。离线编程不打开硬件；Guest 不获调机权,核安全条件及启用头，安全许可后归零、实采、验光。仅站点服务可发命令,设备通过后开放登录。本机库、中心库与 MES 独立报告,设备失败提供重试和受限诊断；保留失败步骤、原因与时间,自检通过进入登录或留在诊断,P06|H01|H02|I03|P09,自检失败不开放 Live 生产；断网不挡启动,views/startup.png
+UI172,UI143,Page,检测模组,SettingsViewModel,Maintenance|Admin,系统设置或设备概况,按站点分权，编辑不下发,核对已装机型和实物来源，勾选启用模组，核独立运动组和标定,按站点修订列已装、已启用和待验证候选，附所选程序必检面只读对照,停用未驻停或硬件不匹配禁止激活,返回原页保留差异,P06,禁用下头不能消除产品必检面,views/topology.png
+UI173,UI027,Tab,单上运行,RunMonitorViewModel,Operator,本板仅绑定上头时自动呈现,已接板且仅需上侧,单栏显示实际进度、板图与报警,上头完成后按同一整板守卫处理,不等待下头，不显示虚构下侧状态,返回本板,P06,单上机无下头探测。双头仅检上面时下头驻停状态保留在设备页,views/single.png
+UI174,UI056,Drawer,在线改程,RecipeEditorViewModel,Programmer,打开运行版本的工作副本,程序修改权，生产快照只读,增删检查、调参、试算、看差异、送审,分开显示审批、签发、受理、等待首块未绑定板和实际生效板号,基版过期重读，未签发或站点资格未通过不切版,保留草稿和原定位,P03|P04|P06,若下一板已绑定，它与本板均保留原版本，不预填首块新板号,views/online.png
+UI175,UI056,Tab,产品必检面与路径,CoverageViewModel,Programmer,程序属性,草稿有产品修订,按工艺设必检面，分面选路径与独立拍摄方式，另看站点已启用头,在 UI065 比较覆盖、冲突、换光和预计关键路径,无相应检测头或手排不合法显示差异，不改原必检面,返回编辑器,P03,手排不等于飞拍，切换路径不改变拍摄方式和输送方向,09-station-flows.md
+UI176,UI143,Tab,推理与字符模型,SettingsViewModel,Admin,系统设置,模型、设备及操作域获准,选自动、首选 CPU、首选 GPU 或指定设备，选择 OCR 模型版,显示实际设备与资格,无已验组合拒绝启用,返回原配置,V07|P06,设备失效不暗换模型,09-station-flows.md
+UI177,UI143,Tab,检测日志,SettingsViewModel,Admin,系统设置,站点诊断配置权,检测日志总开关、目录、滚动与保留,显示实际状态与写入情况,磁盘故障单独报警,返回系统设置,I06,关闭不损失生产事实,09-station-flows.md
+UI178,UI055,Step,离线编程包,ReleaseViewModel,Programmer,程序与发布,无硬件工程站或机台受控导入,加载图像、配对面与槽、打包、验摘要,列出缺失能力和待标定项,不覆盖本机标定与安全项,回版本列表,P04,无相机驱动仍能编程，目标机缺必要光路时不得启用,09-station-flows.md
+UI179,UI056,Drawer,相机与灯光联调,EquipmentViewModel,Programmer,UI056、UI060 取像工具栏或 UI179 当前槽，DebugSource,只读已签范围，可编辑程序候选,核相机、光源与缓存图。缺图可记录试采需求,仅提交意图。维护岗在 UI113、UI122 另核。仅同源同代帧可供预览,占用中只看缓存，离线站仅配图或导出缺图清单,按原人重核对象、面、草稿版和帧组后恢复 ROI、焦点和倍率,P06|P03,模拟亮度不能充当实拍,09-station-flows.md
+UI180,UI057,Drawer,定位组与坏板标记,RecipeEditorViewModel,Programmer,几何与锚点,当前草稿及面别明确,分别建立主备各两点的模板，按组用原帧试找，另设坏板标记,显示各点证据、组选择、位姿、残差及排除预览,缺图列槽，歧义阻断。只有完整且符合备用条件时才切整组,回几何页,P03|P04|V02|P05,离线原帧试找无需维护会话，无实采、无跨组拼点或整板双点大模板,09-station-flows.md
+UI181,UI143,Tab,进出板方向,SettingsViewModel,Admin,系统设置,工位方向配置权,选择输送方向，看入口与出口位置及联锁差异,生成待签配置交维护核实,无反向传感器禁止反向,回系统配置,P06,不改 CAD 镜像,09-station-flows.md
+UI182,UI078,Drawer,字符纠错样本,DispositionViewModel,Reviewer,字符证据旁加入样本,已认领且有标注权,核原图及识别文字，输入实读和原因,生成待审样本,缺原图或冲突不入训练集,保留本板复判草稿,V06|P07,不更新在线模型和处置,09-station-flows.md

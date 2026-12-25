@@ -1,0 +1,29 @@
+id,functionId,project,name,deps,api,guide,detail
+I01,F-I01,Infra.Access,身份、授权与审计,I03,IActionGuard.Check(ActionRequest) → Permit,modules/I01.md,../design/contracts.md
+I02,F-I02,Infra.Objects,证据对象与保留,,"IObjectStore.PutAsync(Stream, ObjectMeta) → ObjectRef",modules/I02.md,../design/storage.md
+I03,F-I03,Infra.Journal,本地事务与可靠投递,,IJournal.CommitAsync(WriteSet) → Receipt,modules/I03.md,../design/storage.md
+I04,F-I04,Infra.Scheduling,分级调度与资源预算,,IBudgetQueue.ReserveAsync(BudgetRequest) → Reservation,modules/I04.md,../operations/line.md
+I05,F-I05,Infra.Packages,配置、制品与插件,I02,"IPackageGate.VerifyAsync(PackageRef, HostCaps) → VerifiedManifest",modules/I05.md,../design/architecture.md
+I06,F-I06,Infra.Operations,日志、诊断、安装与恢复,I01 I02 I03 I05,ISupport.ExportAsync(DiagnosticScope) → SupportPack,modules/I06.md,../operations/service.md
+V01,F-V01,Vision.Frames,采集计划、帧集与图像租约,I04,IFrameSource.CaptureAsync(CapturePlan) → FrameSet,modules/V01.md,../vision/geometry.md
+V02,F-V02,Vision.Geometry,标定、配准、拼接,V01 V03,IGeometry.SolveAsync(GeometryRequest) → TransformSet,modules/V02.md,../vision/geometry.md
+V03,F-V03,Vision.Halcon,HALCON 运行、预处理与参数,I04 I05 V01,IOperatorSession.ExecuteAsync(OpRequest) → OpResult,modules/V03.md,../vision/runtime.md
+V04,F-V04,Vision.Features2D,二维匹配、特征与读码,V01 V02 V03,"IFeatures2D.MeasureAsync(FeaturePlan2D, FrameSet) → FeatureSet",modules/V04.md,../vision/two-d.md
+V05,F-V05,Vision.Metrology3D,三维重建与表面计量,V01 V02 V03,"ISurface.MeasureAsync(SurfacePlan, FrameSet) → SurfaceResult",modules/V05.md,../vision/three-d.md
+V06,F-V06,Vision.Datasets,样本、标签与数据集,I01 I02 I05,IDataset.FreezeAsync(SplitRequest) → DatasetRevision,modules/V06.md,../ai/lifecycle.md
+V07,F-V07,Vision.Models,训练、注册与推理,I04 I05 V03 V06,"IInference.PredictAsync(ModelRevision, InputBatch) → Predictions",modules/V07.md,../ai/lifecycle.md
+V08,F-V08,Vision.Review,通用复核队列与离线包,I01 I02 I03 I05,"IReviewQueue.ClaimAsync(ItemKey, ExpectedVersion) → Lease",modules/V08.md,../operations/review.md
+V09,F-V09,Vision.Viewport.Wpf,二维三维视口和 ROI,V01 V02,"IViewportSession.Select(SelectionKey, ViewTransform) → SceneRevision",modules/V09.md,../ui/01-system.md
+V10,F-V10,Vision.Devices,设备会话与命令回执,I04,IDeviceSession.SendAsync(DeviceCommand) → CommandReceipt,modules/V10.md,../operations/line.md
+H01,F-H01,Hardware.Imaging,相机、光源及投影同步适配,V01 V10,IFrameSource.CaptureAsync(CapturePlan) → FrameSet,modules/H01.md,../vision/geometry.md
+H02,F-H02,Hardware.Transport,运动卡 I/O、运动、扫码与分流,V10,IDeviceSession.SendAsync(DeviceCommand) → CommandReceipt,modules/H02.md,../operations/line.md
+P01,F-P01,Pcba.Design,产品、变体与制造资料,I02 I05,IDesignImport.NormalizeAsync(SourceBundle) → ProductRevision,modules/P01.md,../engineering/import.md
+P02,F-P02,Pcba.Library,元件、缺陷字典与策略,P01 V03 I05,"ILibrary.Resolve(PartQuery, LibraryRevision) → MatchSet",modules/P02.md,../engineering/authoring.md
+P03,F-P03,Pcba.Authoring,自动建程、计划编译与参数推荐,P01 P02 V01 V02 V03 V07,IPlanCompiler.BuildAsync(DraftInput) → CompiledPlan,modules/P03.md,../engineering/authoring.md
+P04,F-P04,Pcba.Release,回放、审批与投产版本,P03 P05 I01 I05,"IRelease.ValidateAsync(RecipeCandidate, TestPack) → ValidationReport",modules/P04.md,../engineering/release.md
+P05,F-P05,Pcba.Inspection,检查执行与融合,P03 V01 V02 V04 V05 V07 I04,IInspector.RunAsync(InspectionInput) → InspectionReport,modules/P05.md,../vision/decision.md
+P06,F-P06,Pcba.Station,生产工单、调度与实体板路由,P04 P05 P07 V01 V10 I01 I02 I03 I04,"ILine.AcceptAsync(Arrival, OrderBinding) → RunTicket",modules/P06.md,../operations/line.md
+P07,F-P07,Pcba.Disposition,人判、仲裁与返修,P05 V08 I01 I03,IDisposition.SubmitAsync(ReviewBatch) → ReviewEvent,modules/P07.md,../operations/review.md
+P08,F-P08,Pcba.Quality,追溯、统计、SPC 与改善,P05 P06 P07 I03 V06,"IQuality.QueryAsync(QualityFilter, Watermark) → QualitySlice",modules/P08.md,../operations/quality.md
+P09,F-P09,Pcba.Exchange,MES、ERP 与工厂互联,P04 P06 P07 P08 I03 I05,IExchange.DeliverAsync(OutboundFact) → DeliveryReceipt,modules/P09.md,../operations/line.md
+U01,F-U01,Desktop.Workbench,应用壳和功能工作区,I01 I06 V06 V07 V08 V09 P01 P02 P03 P04 P05 P06 P07 P08 P09,IWorkspace.OpenAsync(NavigationTarget) → WorkspaceSession,modules/U01.md,../ui/02-workspaces.md

@@ -1,0 +1,49 @@
+id,requirement,tasks,pages,guide,acceptance
+R01,研发环境与本机组件,BASE FREEZE KU,UI002,delivery/rules.md,用 VS2026 打开、构建 x64，DevExpress 从本机解析，缺组件报告路径
+R02,仅参考七个工程,BASE P01-A V02-B,UI040 UI057,engineering/legacy.md,项目、二进制及构建输出无旧工程依赖，以独立样本验证
+R03,视觉平台可移植,API FREEZE V09-B V05-B,UI076,design/architecture.md,非 PCBA 宿主重放视口、帧、量测，不依赖工单与缺陷业务
+R04,单上和上下可配,API SQL P06-A H02-B P06-B U01-B,UI172 UI175 UI024 UI027 UI173,design/topology.md,单上只等上头，双面机可跑单面，单上机拒绝双面配方
+R05,独立运动同板汇总,V10-A H01-B H02-B P06-B G4,UI125 UI172 UI027 UI030,design/topology.md,错头迟到串光夹持变化不得形成整板 OK，双面共享一次计数
+R06,启动设备自检,I01-A P06-A H01-A H02-B U01-A LIVE2,UI171 UI020 UI002,ui/09-station-flows.md,未证空轨不归零，实拍或验光失败无正常登录，工程站无硬件可用
+R07,实名登录和语言,I01-A U01-A U01-B,UI002 UI007 UI147,ui/01-system.md,凭据不落盘，正常退出记语言，登录后不可切换，添加第四语言无需编译
+R08,数据库暂存与补传,I03-A I03-B P06-A P09-B G4,UI171 UI144 UI145,design/storage.md,局域网断线仍可登录，重连只补一次，站内不可写禁接板
+R09,MES 客户策略,P09-A P09-B P06-B U01-B KX,UI171 UI144 UI021,operations/line.md,禁用、允许脱离、强制联机分别验证，断线时不得虚构回执
+R10,自动备份和恢复,I03-B I06-B G4,UI145 UI138,design/storage.md,还原同一水位清单，恢复前隔离原写者和设备
+R11,SDK 适配与选型,API V01-A V10-A KH H01-A H02-A V10-B V01-B P03-B P06-B U01-B,UI114 UI115 UI127 UI116 UI171 UI175 UI150,operations/line.md,按头实读能力和当前模式，帧池、位深、步幅按快照计算，模式漂移拒收。替换驱动不改业务，缺能力拒绝，离线不加载厂商库
+R12,输送方向和首件,H02-B P06-B LIVE2,UI181 UI126 UI026,ui/09-station-flows.md,两方向独立验握手与固定边，禁止用镜像替代输送变化
+R13,双 Mark 定位与候补,V02-A V04-A P03-A P05-A P04-A U01-A,UI057 UI180 UI175,vision/geometry.md,生产两点刚体不加第三点。主组歧义不切备用。水平与对角独立裁剪，半采样回投核误差，歧义不切备用
+R14,坏板标记,V04-B P03-B P05-B G4 P05-2D,UI066 UI180,vision/recipes.md,授权标记仅排对应子板，全排除隔离，遮挡和缺件不得跳板
+R15,有无方法唯一性,V04-A P02-A P03-A P05-A,UI060 UI062,vision/recipes.md,有件、空位、不足、相斥及不可观察分别对照应装与DNP。模板、Blob 或颜色等人工选，发布后单方法，失败不轮试
+R16,OCR 学习分权,V04-B P07-B V06-A V07-B U01-B,UI078 UI182 UI103 UI109,vision/recipes.md,人判不改模型，纠错样本需审核和独立验证
+R17,通道预处理,V03-A V03-B P03-A,UI064 UI062,vision/recipes.md,保存逐步输入和类型，核乘加、除零、掩码与溢出
+R18,一维码和二维码,V04-B P03-B P05-B P05-2D,UI060 UI062 UI128,vision/recipes.md,两码分别开关评级，读出不等于质量合格
+R19,多槽光照和曝光,V01-A H01-A P03-A P06-B,UI115 UI120 UI121 UI179,vision/recipes.md,同 FOV 等价条件合并，不同灯光曝光分拍，跨面不合并
+R20,独立初始化和就地调光,H01-A P06-A P06-B U01-B P03-A,UI115 UI120 UI122 UI124 UI179 UI056 UI060 UI113 UI123,ui/09-station-flows.md,浮窗返回同位号，生产中不抢相机，未知恢复不重试
+R21,走停与检测路径,P03-B H02-B P06-B P03-A U01-A U01-B,UI175 UI065 UI125,vision/recipes.md,路径四种顺序独立于拍摄方式，手排缺点与不合法飞拍均阻断。比较路径覆盖和节拍，未验飞拍无法选
+R22,拼接与原图,V02-B V09-A P05-B P05-2D,UI029 UI065 UI018,vision/geometry.md,多 FOV 缝边目标只计一次，显示融合不替代量测
+R23,3D 无高度 SDK,SIM3 K3 BACK3 V05-A V05-B H01-B G3,UI117 UI118 UI119 UI076,vision/three-d.md,各投影方向独立标定，错相拒绝，镜面无效不填零
+R24,CPU GPU 与模型,V07-A V07-B U01-B,UI176 UI109 UI111,ai/lifecycle.md,同模型比较设备，指定不可用须拒绝，不暗换后端
+R25,一键建程与元件库,P01-A P01-B P02-A P02-B P03-A P03-B P03-NOCAD U01-2D KF U01-B,UI040 UI047 UI049 UI051 UI053 UI059 UI161,engineering/authoring.md,未知件从代表件建库回原待办预览，跨产品套用需获批。已知件批量生成，未知分组复用，无 CAD 首件，覆盖清单可审
+R26,离线编程移植,V01-A P04-A P04-B U01-A G1 U01-2D I05-A APP2 U01-B,UI178 UI068 UI070 UI001 UI171 UI002 UI175 UI180,engineering/release.md,无硬件编程与检测，包不可覆盖机台标定和安全参数
+R27,在线改程,P03-A P04-A P04-B P06-A P06-B U01-B,UI174 UI062 UI067 UI070,engineering/release.md,增删调参，验证签发后下一未绑定板切版，断电无混版
+R28,ROI 实时试算,V09-A P04-A P05-A U01-A U01-2D U01-B,UI056 UI057 UI062 UI064 UI163,ui/09-station-flows.md,新结果先到，旧回执不得改变当前结果或状态。旋转柄八点拖拽，释放最终试算，过期结果永不覆盖
+R29,视口与高分屏,KU V09-A V09-B U01-B,UI018 UI056 UI076 UI062,ui/01-system.md,在1280×640 DIP客户区同屏查看当前ROI、参数和反馈。SkiaSharp 与基准实测，缩放拾取与多屏焦点不漂移
+R30,流程动画和易用性,U01-A U01-B G4,UI027 UI029 UI173,ui/09-station-flows.md,进度仅用实际事件，失联冻结，单面无空栏，双面无重复计数
+R31,菜单图标与提示,U01-A U01-B,UI016 UI056 UI075,ui/07-context-menus.md,右键键盘等价，禁用有说明，菜单和按钮有 SVG 及三语短名
+R32,NG 无损证据,I02-A I02-B P05-A,UI075 UI097,design/storage.md,16 位小图及浮点掩码解压逐位核对，证据写满停止接板
+R33,检测日志总开关,I06-A I06-B U01-B,UI177 UI138,operations/service.md,关闭 JSONL 后生产结果、审计与恢复信息仍可查
+R34,SPC 与追溯,P08-A P08-B U01-B U01-2D P08-SPC,UI090 UI094 UI096 UI098,operations/quality.md,控制图、趋势和能力指标独立算例，下钻至板及面别
+R35,合成和回放测试,API V01-A V04-A G1 G4,UI067 UI068,delivery/fixtures.md,同种子复现，真值不送入算法，合成结果不充现场证据
+R36,节拍与资源,KS I04-A I04-B G2 G3 G4,UI027 UI138 UI150,delivery/acceptance.md,记录墙钟、关键路径、P99、积压和过载恢复，判定与预览隔离
+R37,故障、换线与复判,P06-B P07-B V08-B G4 SAT V08-A P07-A I03-A SQL,UI035 UI080 UI084 UI138 UI133,operations/line.md,同码重测、返修、断电和断网不误放，保持审计和待办
+R38,唯一实现与持续交付,BASE API FREEZE FAT SAT,UI001,delivery/grok-start.md,按任务和证据接续，不引入并行判定实现，硬件未定不阻断离线链
+R39,增删改、复制与回退,API P03-A P03-B U01-A U01-B P03-NOCAD,UI056 UI059 UI060 UI161 UI162 UI163,engineering/editing.md,同一意图查重，依赖未解禁止删除，批改零部分写入，共用窗不连删，撤销已存变更要新修订
+R40,窗体与岗位可用性,KU U01-A U01-B G4 U01-2D,UI002 UI027 UI056 UI060 UI075 UI172,ui/10-forms.md,核首焦点、分组、快捷键、右键、输入法、窄屏、角色及关闭返回。常用路径由岗位人员实走
+R41,调参反馈与反例,P03-A P04-A P05-A V04-A U01-A U01-B P05-2D,UI057 UI060 UI062 UI064 UI069 UI097,ui/05-inspection-editor.md,逐路线查正常、误报、漏报与测值，临界样本只比较同域数据，过期试算不覆盖新值
+R42,执行前反查与止错,BASE API FREEZE U01-B G4,UI060 UI161 UI174,delivery/dry-run.md,按任务查责任方、写根、前置与失败条件，非法改表能拒绝，不把只读检查当作执行授权
+R43,相机自适应，1200 万像素仅作单视野约 250 ms 测试基准,BASE KS KH V01-B I04-B V03-B P05-A LIVE2 G2 G3 G4 FAT SAT API H01-A P03-B P06-B U01-B P03-A,UI150 UI030 UI027 UI173 UI115 UI116 UI171 UI175 UI065,performance/README.md,相机自适应与基准分开。同宽异步幅、非12MP和双头异尺寸均重算预算。冻结负载与行程，A 单张从发运动指令前到该视野全二维结果汇总。B 多曝光、C 结构光和整板另计，含缺帧超时分母与质量复核
+R44,串并行执行与共享防冲突,BASE API SQL FREEZE G1 G2 G3 G4 FAT SAT,UI001,delivery/parallel.md,所有任务有依赖、交付、锁、验收和消费者，换人员数与阻塞条件不越权，工单验后才能解锁
+R45,独立审核与单目录交付,BASE FREEZE U01-B G4,UI001 UI060 UI150,audit/independent.md,只给本目录可从原始需求核验所有文件、工单和图稿，未知项不得写成已通过
+R46,二维缺陷覆盖与三维联合判定,V04-B V05-B P03-B P05-2D P05-B G3 G4 K2,UI060 UI062 UI076 UI097,vision/decision.md,每一批准意图只走一条路线。焊点、位置、字符、线路、形貌和无效证据按域作正反例，无法观测不冒充电测
+R47,学习数据、训练与闭环,KM V06-A V06-B V07-A V07-B P03-B P08-B U01-B BACKML,UI100 UI103 UI105 UI107 UI110 UI111,ai/lifecycle.md,分类、检测、分割、异常与少样本各有资格域，按批次隔离，盲测、撤权、影子、回退有证据
+R48,商业交付和量产运营,I01-B I05-B I06-B P06-B P07-B P08-B P09-B G4 FAT SAT,UI021 UI032 UI084 UI089 UI145 UI154 UI155 UI156,delivery/acceptance.md,工单至出站、返修至质量闭环，客户接口、权限、安装、保留、备份、升级与回退见证

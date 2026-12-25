@@ -1,0 +1,40 @@
+[
+  {
+    "id": "A12",
+    "windowUs": 35000, "cycleUs": 250000, "hostLimitBytes": 150000000, "workspaceBytes": 70000000,
+    "linksBps": {"camera-bus": 400000000},
+    "heads": [
+      {"side": "Top", "link": "camera-bus", "maxFps": 25, "width": 4000, "height": 3000,
+       "pixelType": "Mono8", "stride": 4000, "wireFrameBytes": 12000000, "slots": 1, "resident": 3}
+    ]
+  },
+  {
+    "id": "odd-archive",
+    "windowUs": 50000, "cycleUs": 180000, "hostLimitBytes": 70000000, "workspaceBytes": 12000000,
+    "linksBps": {"archive": 210000000},
+    "heads": [
+      {"side": "Top", "link": "archive", "maxFps": 30, "width": 2449, "height": 2048,
+       "pixelType": "Mono12pRow", "stride": 3712, "wireFrameBytes": 7524352, "slots": 1, "resident": 2}
+    ]
+  },
+  {
+    "id": "mixed-heads",
+    "windowUs": 60000, "cycleUs": 400000, "hostLimitBytes": 300000000, "workspaceBytes": 50000000,
+    "linksBps": {"shared": 1000000000},
+    "heads": [
+      {"side": "Top", "link": "shared", "maxFps": 50, "width": 2048, "height": 1536,
+       "pixelType": "RGB8", "stride": 6208, "wireFrameBytes": 9437184, "slots": 2, "resident": 4},
+      {"side": "Bottom", "link": "shared", "maxFps": 15, "width": 6000, "height": 4000,
+       "pixelType": "Mono12In16", "stride": 12032, "wireFrameBytes": 48000000, "slots": 1, "resident": 3}
+    ]
+  },
+  {
+    "id": "large-sequence",
+    "windowUs": 900000, "cycleUs": 1500000, "hostLimitBytes": 1000000000, "workspaceBytes": 200000000,
+    "linksBps": {"a": 2000000000},
+    "heads": [
+      {"side": "Top", "link": "a", "maxFps": 10, "width": 8192, "height": 6144,
+       "pixelType": "Mono16", "stride": 16384, "wireFrameBytes": 100663296, "slots": 12, "resident": 12}
+    ]
+  }
+]

@@ -1,0 +1,103 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>检测项编辑演练 · R32</title>
+<style>
+*{box-sizing:border-box}body{background:#eef3f7;color:#193248;font:15px/1.6 "Microsoft YaHei UI",sans-serif;margin:0}header{background:#142c41;color:white;padding:16px 3%;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header a{color:#c6ebff}main{max-width:1620px;margin:auto;padding:2%}h1,h2,p{margin:0 0 12px}h1{font-size:23px}h2{font-size:17px}small,.note{color:#50697e;font-size:14px}.grid{display:grid;grid-template-columns:minmax(212px,1fr) minmax(340px,2.6fr) minmax(295px,1.25fr);gap:12px}section,footer{background:white;border:1px solid #cdd9e3;border-radius:5px;padding:18px;min-width:0}button,select{font:inherit;padding:7px 12px;border:1px solid #a7baca;border-radius:4px;background:#fff;color:#173a58;cursor:pointer}button:disabled{opacity:.48;cursor:default}button:not(:disabled):hover{background:#e3f1fc;color:#123}button:focus-visible,select:focus-visible{outline:3px solid #e4a829}.primary,button[aria-pressed=true]{background:#1465b2;color:white;border-color:#1465b2}.actions{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}#rows button{width:100%;text-align:left;margin:3px 0;padding:11px}a{color:#1163a0}.scene{background:#102230;color:#e8f6ff;position:relative}svg{width:100%;display:block;margin:auto;max-height:430px}.pill{font-size:14px;padding:3px 9px;border-radius:3px;background:#d6eaf8;color:#124b75}label{display:block;margin:.6em 0}select{width:100%}#notice{margin:12px 0;background:#deedf9;border-left:4px solid #1465b2;padding:12px 14px}#impact{border:1px solid #e8bb73;background:#fff5dc;color:#6c4000;padding:14px;margin-top:12px}#menu{position:fixed;z-index:2;box-shadow:0 4px 20px #10223033;background:white;padding:6px;border:1px solid #aac;border-radius:4px}#menu button{display:block;width:100%;text-align:left;border:0}#stage{font-weight:bold}.blocked{color:#9a400f}.ok{color:#007260}footer{margin-top:14px}ol{margin:4px 0;padding-left:22px}#trail{margin-top:10px;color:#526a7f;font-size:14px}#trial{font-weight:bold}hr{border:none;border-top:1px solid #dde5ec;margin:16px 0}@media(max-width:980px){.grid{grid-template-columns:1fr 2fr}.params{grid-column:1/-1}}@media(max-width:650px){.grid{grid-template-columns:1fr}main{padding:12px}}
+[hidden]{display:none!important}.params>div+div{margin-top:16px}header a{white-space:nowrap}h1{line-height:1.45}#stage{margin-bottom:5px}#focus{color:#81e4ef}#menu{max-width:calc(100vw - 16px);max-height:calc(100vh - 16px);overflow:auto}#menu button{display:flex;gap:22px;align-items:center;justify-content:space-between}kbd{font:13px monospace;color:#47627b}.scene{display:flex;flex-direction:column}.scene .actions{margin-bottom:14px}#trial{color:#b6e6f3;min-height:3.2em}#impact .actions{margin-bottom:0}#remove:not(:disabled){color:#9c342a}#rows button[aria-pressed=true]{border-left:4px solid #1265ac;background:#e0efff;color:#154675}#notice:empty{display:none}#addLoc{margin-top:7px}.scene .pill{margin-left:6px}#reason{min-height:3.2em}#stage,#coverage,#notice,#impactText{overflow-wrap:anywhere}
+@media(max-width:980px){.params{display:grid;grid-template-columns:1fr 1fr;gap:18px}.params>div{min-width:0}.actions button{flex:1 0 auto}.scene svg{max-height:290px}}
+@media(max-width:650px){header{gap:6px;padding:10px 14px}header span{font-size:13px;order:3;width:100%}h1{font-size:18px}h2{font-size:16px;margin-bottom:7px}section,footer{padding:12px}.grid{gap:9px}.scene svg{max-height:178px}.params{display:block}.params>div+div{border-top:1px solid #cdd9e3;padding-top:10px}#rows{display:flex;gap:5px;flex-wrap:wrap}#rows button{width:auto;flex:1 0 auto}#reason,#trial{min-height:0}.actions button{white-space:normal;flex:1 1 auto}#notice{position:static}}
+</style></head><body>
+<header><strong>AOI　 /　编程操作演练</strong><span>设计样例　·　无设备　·　刷新即重置</span><a href="browse.html#1-UI056-0">返回界面图册</a></header>
+<main><h1>上侧　/　子板 01　/　R32　<span class="pill">电阻 0603</span></h1>
+<p class="note">本例要求检查有无。尝试添加有无、切换取证方法、移除定位，再撤销。图像和数值只用于说明编辑规则。</p>
+<div class="grid">
+<section><h2>检测项</h2><button id="add" class="primary">＋ 添加有无</button> <button id="addLoc" hidden>＋ 添加定位</button><div id="rows" style="margin:14px 0"></div><p class="note">右击检测行或按 Shift+F10 打开简版菜单。Delete 仅预览移除影响。</p>
+<hr><div id="stage"></div><div id="coverage"></div></section>
+<section class="scene"><h2>取证区域　 <span id="focus"></span></h2>
+<svg viewBox="0 0 600 400" role="img" aria-label="电阻与焊盘示意，虚线表示检测窗"><defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle r="1.4" cx="3" cy="3" fill="#1f564f"/></pattern><linearGradient id="tin"><stop stop-color="#809691"/><stop offset=".4" stop-color="#e4e7d9"/><stop offset="1" stop-color="#627675"/></linearGradient></defs><rect width="600" height="400" fill="#123f39"/><rect width="600" height="400" fill="url(#dots)"/><path d="M0 32H94L156 94V196M440 196V275L502 337H600" fill="none" stroke="#397761" stroke-width="26"/><g fill="#d4be8b" stroke="#af9870" stroke-width="3"><rect x="110" y="109" width="104" height="180" rx="10"/><rect x="388" y="109" width="104" height="180" rx="10"/></g><path d="M225 100H371 M225 299H371" stroke="#dfdfbf" stroke-width="6"/><text x="261" y="83" fill="#dfdfbf" font-size="30">R32</text><g id="body"><rect fill="url(#tin)" x="145" y="132" width="312" height="133" rx="13"/><rect fill="#222c32" x="187" y="130" width="228" height="137" rx="3"/><text x="248" y="216" fill="#ece9d6" font-size="53" font-family="monospace">103</text></g><rect id="box" x="132" y="119" width="338" height="161" stroke="#48dfff" stroke-width="3" stroke-dasharray="10 5" fill="none"/><g id="marks" fill="#48dfff"></g></svg>
+<div class="actions"><button id="sample">查看空位示例</button><button id="orig">隐藏叠加</button></div><div id="trial"></div></section>
+<section class="params"><div><h2>检测设置</h2><label>取证方法<select id="method"><option value="shape">形状模板　·　引用 D01</option><option value="color">颜色区域　·　已配准</option></select></label><p id="reason"></p>
+<div class="actions"><button id="toggle">停用检测项…</button><button id="remove">移除检测项…</button></div>
+<div id="impact" hidden><b>影响预览</b><p id="impactText"></p><div class="actions"><button id="apply" class="primary">应用到编辑缓冲</button> <button id="cancel">取消</button></div></div>
+</div><div><h2>草稿变更</h2><div class="actions"><button id="undo">撤销</button><button id="redo">重做</button><button id="save" class="primary">保存示例草稿</button></div><div id="trail"></div></div></section></div>
+<div id="notice" role="status" aria-live="polite"></div>
+<footer><h2>可以这样验证</h2><ol><li>添加两次有无。第二次只会回到已有项。模板方法引用定位，先试着移除定位，检查阻断原因。</li><li>选中有无，把取证方法改为颜色区域，再移除定位。检查有无仍保留，撤销能恢复原定位。</li><li>停用或移除有无。必检覆盖出现缺口，保存草稿不能消除缺口。撤销已保存的操作需先核对反向差异。</li></ol><a href="browse.html#3-D02-0">对照 D02 的实际方法和参数</a>　<a href="browse.html#2-CheckRow-0">查看完整检测项右键菜单</a></footer></main><div id="menu" role="menu" aria-label="检测项快捷操作" hidden></div>
+<script>
+const el=id=>document.getElementById(id), initial={loc:1,occ:0,method:'shape'};
+let draft={...initial},saved={...initial},rev=0,selected='loc',past=[],future=[],local=[],redo=[],pending=null,show=true,present=true;
+const label=k=>k==='loc'?'元件定位':'有无',same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+function note(s){el('notice').textContent=s}
+function dismiss(){pending=null;el('impact').hidden=true;el('menu').hidden=true}
+function render(){
+ dismiss();const d=draft;
+ if(!d[selected])selected=d.occ?'occ':d.loc?'loc':'';
+ el('rows').innerHTML=['loc','occ'].filter(k=>d[k]).map(k=>'<button aria-haspopup="menu" data-row="'+k+'" aria-pressed="'+(selected===k)+'">'+(k==='loc'?'D01':'D02')+'　'+label(k)+(d[k]===2?'　已停用':'')+'</button>').join('')||'暂无检测项';
+ el('addLoc').hidden=!!d.loc;
+ el('focus').textContent=selected?label(selected):'无选择';
+ el('toggle').disabled=el('remove').disabled=!selected;
+ el('toggle').textContent=d[selected]===2?'启用检测项…':'停用检测项…';
+ el('method').value=d.method;el('method').disabled=selected!=='occ'||d.occ!==1;
+ el('method').parentElement.hidden=selected!=='occ';
+ el('reason').textContent=selected==='loc'?(d.occ&&d.method==='shape'?'被有无检查引用。请先切换有无的取证方法或移除有无。':'本例没有其他检查使用此定位。'):selected?(d.method==='shape'?'输入来自 D01 的模板搜索。':'直接使用已配准的区域。'):'先添加一项检查。';
+ el('stage').textContent='草稿 '+rev+(same(d,saved)?'　已保存':'　有修改');
+ el('coverage').className=d.occ===1?'ok':'blocked';el('coverage').textContent=d.occ===1?'已覆盖有无，仍需验证':'缺少必检项，不能送审';
+ el('undo').disabled=!local.length&&!past.length;el('redo').disabled=!redo.length&&(!future.length||local.length>0);
+ el('save').disabled=same(d,saved);el('trail').textContent=(same(d,saved)?'与已保存草稿一致。':'未保存操作 '+local.length+' 次。')+'只在本页演练。';
+ el('body').style.display=present?'':'none';el('sample').textContent=present?'查看空位示例':'查看在位示例';
+ el('orig').textContent=show?'隐藏叠加':'显示叠加';
+ const a=selected==='occ'?[180,121,242,155]:[132,119,338,161],ok=show&&selected;
+ ['x','y','width','height'].forEach((x,i)=>el('box').setAttribute(x,a[i]));el('box').style.display=ok?'':'none';
+ let dots='';for(const x of [0,.5,1])for(const y of [0,.5,1])if(x!==.5||y!==.5)dots+='<circle r="5" cx="'+(a[0]+a[2]*x)+'" cy="'+(a[1]+a[3]*y)+'"/>';
+ el('marks').innerHTML=ok?dots:'';
+ el('trial').textContent=d.occ===1?(present?'在位示例　·　请对照本体与焊盘':'空位示例　·　请对照裸露焊盘'):'有无未启用，暂无试算';
+}
+function change(next,message){local.push({...draft});redo=[];draft={...next};render();note(message)}
+el('addLoc').onclick=()=>{if(draft.loc)return;selected='loc';change({...draft,loc:1},'已添加定位。有无的取证方法保持不变。')};
+function add(){selected='occ';if(draft.occ){render();note(draft.occ===2?'已停用，请启用原项。':'已有此项，已定位。');return}
+ if(draft.loc!==1){selected=draft.loc?'loc':'';render();note('本例新增有无默认引用定位，请先添加或启用定位。');(draft.loc?el('toggle'):el('addLoc')).focus();return}
+ change({...draft,occ:1,method:'shape'},'已生成本体窗。此处仅展示示例，正式程序需用原图试算。')}
+function ask(text,fn){dismiss();el("apply").textContent="应用到编辑缓冲";pending=fn;el('impact').hidden=false;el('apply').disabled=!fn;el('impactText').textContent=text;el('cancel').focus()}
+function impact(remove){
+ const k=selected;if(!k)return;const n=remove?0:draft[k]===2?1:2;
+ if(k==='loc'&&draft.occ&&draft.method==='shape'&&n!==1){ask('有无仍引用定位。请先将有无改为颜色区域，或移除有无。',null);return}
+ const action=remove?'移除':n===1?'启用':'停用';
+ ask(action+label(k)+'。'+(k==='occ'&&n!==1?'将缺少必检项，无法送审。':'不改变其他检查和已发布程序。'),()=>change({...draft,[k]:n,...(k==='occ'&&!n?{method:'shape'}:{})},'已'+action+label(k)+'，尚未保存。'))
+}
+function undoing(forward){
+ const from=forward?redo:local,to=forward?local:redo;
+ if(from.length){to.push({...draft});draft=from.pop();render();note(forward?'已重做编辑。':'已撤销编辑。');return}
+ const src=forward?future:past,dst=forward?past:future;
+ if(!src.length||local.length)return;
+ const target=src.at(-1);
+ const summary=['loc','occ'].map(k=>label(k)+' '+['未添加','启用','停用'][target[k]]).join('，');
+ ask('将生成新修订。'+(target.occ===1?'':'变更后缺少必检项，无法送审。')+summary+(target.occ?'，方法 '+(target.method==='shape'?'形状模板':'颜色区域'):'')+'。',()=>{dst.push({...saved});saved=src.pop();draft={...saved};rev++;local=[];redo=[];render();note('已保存反向变更，原记录保留。')});
+ el('apply').textContent='确认新修订'
+}
+el('add').onclick=add;el('method').onchange=e=>{const m=e.target.value;if(m==='shape'&&draft.loc!==1){render();note('定位不可用，请先添加或启用定位。颜色区域保持不变。');return}change({...draft,method:m},'已切换方法，原验证失效。')};
+el('apply').onclick=()=>{if(pending){pending();restoreFocus()}};el('cancel').onclick=()=>{dismiss();restoreFocus();note('已取消，原项未变。')};
+el('remove').onclick=()=>impact(true);el('toggle').onclick=()=>impact(false);
+el('sample').onclick=()=>{present=!present;render()};el('orig').onclick=()=>{show=!show;render()};
+el('undo').onclick=()=>undoing(false);el('redo').onclick=()=>undoing(true);
+el('save').onclick=()=>{past.push({...saved});future=[];saved={...draft};rev++;local=[];redo=[];render();note('示例草稿已保存，未发布。')};
+function choose(row){selected=row.dataset.row;render();el('rows').querySelector('[aria-pressed=true]').focus();note('当前选择 '+label(selected))}
+el('rows').onclick=e=>{if(e.target.dataset.row)choose(e.target)};
+function menu(row,x,y){choose(row);const m=el('menu');m.innerHTML='<button role="menuitem" data-id="add">添加有无<kbd>Insert</kbd></button><button role="menuitem" data-id="toggle">'+el('toggle').textContent+'</button><button role="menuitem" data-id="remove">移除检测项…<kbd>Delete</kbd></button>';m.hidden=false;m.style.left=Math.max(6,Math.min(x,innerWidth-m.offsetWidth-8))+'px';m.style.top=Math.max(6,Math.min(y,innerHeight-m.offsetHeight-8))+'px';m.firstChild.focus()}
+el('rows').oncontextmenu=e=>{if(e.target.dataset.row){e.preventDefault();menu(e.target,e.clientX,e.clientY)}};
+el('menu').onclick=e=>{const op=e.target.closest('button')?.dataset.id;if(op)el(op).click()};
+function restoreFocus(){(el('rows').querySelector('[aria-pressed=true]')||el('add')).focus()}
+el('menu').onkeydown=e=>{
+ const m=el('menu'),keys=['ArrowDown','ArrowUp','Home','End'];
+ if(e.key==='Tab'){e.preventDefault();dismiss();restoreFocus();return}
+ if(!keys.includes(e.key))return;
+ e.preventDefault();const opts=[...m.children],index=opts.indexOf(document.activeElement);
+ opts[e.key==='Home'?0:e.key==='End'?opts.length-1:(index+(e.key==='ArrowDown'?1:-1)+opts.length)%opts.length].focus();
+};
+window.addEventListener('resize',()=>{if(!el('menu').hidden){dismiss();restoreFocus()}});
+
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#menu'))el('menu').hidden=true});
+document.onkeydown=e=>{if(e.repeat||e.isComposing)return;
+ if(e.key==='Escape'&&(!el('menu').hidden||!el('impact').hidden)){e.preventDefault();dismiss();restoreFocus();note('已取消，原项未变。');return}
+ if(!e.target.dataset.row||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.key==='Insert'){e.preventDefault();add();if(draft.occ)restoreFocus();return}
+ if(e.key==='Delete'){e.preventDefault();choose(e.target);impact(true)}
+ if(e.shiftKey&&e.key==='F10'){e.preventDefault();const a=e.target.getBoundingClientRect();menu(e.target,a.left,a.bottom)}};
+render();note('点击“添加有无”，查看检测项和取证窗口。');
+</script></body></html>

@@ -1,0 +1,13 @@
+DevExpress.Xpf.Core.v25.2, Version=25.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a
+preview-1920-cn.png 1920x1000 DIP 1920x1000 px viewport=1275x792 UIA peer +4 +4 reset, stale dropped=4
+preview-1920-tw.png 1920x1000 DIP 1920x1000 px viewport=1275x792 UIA peer +4 +4 reset, stale dropped=4
+preview-1920-en.png 1920x1000 DIP 1920x1000 px viewport=1275x792 UIA peer +4 +4 reset, stale dropped=4
+preview-1536-cn.png 1536x784 DIP 1920x980 px viewport=1104x576 UIA peer +4 +4 reset, stale dropped=4
+preview-1536-tw.png 1536x784 DIP 1920x980 px viewport=1104x576 UIA peer +4 +4 reset, stale dropped=4
+preview-1536-en.png 1536x784 DIP 1920x980 px viewport=1104x576 UIA peer +4 +4 reset, stale dropped=4
+preview-1280-cn.png 1280x640 DIP 1920x960 px viewport=848x432 UIA peer +4 +4 reset, stale dropped=4
+preview-1280-tw.png 1280x640 DIP 1920x960 px viewport=848x432 UIA peer +4 +4 reset, stale dropped=4
+preview-1280-en.png 1280x640 DIP 1920x960 px viewport=848x432 UIA peer +4 +4 reset, stale dropped=4
+preview-1160-cn.png 1160x600 DIP 1740x900 px viewport=728x392 UIA peer +4 +4 reset, stale dropped=4
+preview-1160-tw.png 1160x600 DIP 1740x900 px viewport=728x392 UIA peer +4 +4 reset, stale dropped=4
+preview-1160-en.png 1160x600 DIP 1740x900 px viewport=728x392 UIA peer +4 +4 reset, stale dropped=4
